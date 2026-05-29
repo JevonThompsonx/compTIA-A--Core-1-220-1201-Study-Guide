@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none';">
+  <title>CompTIA A+ Acronyms Quiz</title>
+  <style>
+    :root {
+      --bg: #0d091a;
+      --panel: #181230;
+      --panel-2: #241d42;
+      --border: #3a2f68;
+      --text: #f0ecff;
+      --muted: #b0a0dd;
+      --accent: #b47cff;
+      --accent-2: #57d4c6;
+      --good: #35d07f;
+      --bad: #ff6b7d;
+      --warn: #ffca5f;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(180, 124, 255, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(87, 212, 198, 0.14), transparent 24%),
+        linear-gradient(180deg, #0c081d 0%, #100d28 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .app { width: min(980px, 100%); margin: 0 auto; }
+    .hero, .card, .result-card, .question-card {
+      background: rgba(24, 18, 48, 0.94);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .hero { padding: 28px; margin-bottom: 18px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+    .gradient {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtext { color: var(--muted); line-height: 1.6; max-width: 70ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { padding: 18px; }
+    .label {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin-bottom: 10px; font-weight: 700;
+    }
+    .segmented, .chips, .actions, .stats-row, .review-links, .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .segmented button, .chip, .btn, .option-btn, select {
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font: inherit;
+    }
+    .segmented button, .chip, .btn { cursor: pointer; transition: 0.16s ease; }
+    .segmented button, .chip { padding: 10px 14px; }
+    .segmented button.active, .chip.active, .btn-primary {
+      border-color: rgba(180, 124, 255, 0.7);
+      background: linear-gradient(135deg, rgba(180, 124, 255, 0.18), rgba(87, 212, 198, 0.16));
+      color: #ffffff;
+    }
+    .segmented button:hover, .chip:hover, .btn:hover, .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(180, 124, 255, 0.7);
+    }
+    select { padding: 10px 14px; width: 100%; }
+    .btn { padding: 12px 18px; font-weight: 700; background: var(--panel-2); }
+    .btn-secondary { background: transparent; }
+    .hero-note { margin-top: 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .stats-row { margin-top: 18px; }
+    .stat-pill {
+      padding: 10px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .quiz-top { margin-bottom: 14px; }
+    .progress-shell {
+      height: 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden; margin: 10px 0;
+    }
+    .progress-bar {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .question-card { padding: 24px; margin-bottom: 16px; }
+    .question-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .badge {
+      padding: 6px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      color: var(--muted); background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .question-text { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.5; margin-bottom: 18px; }
+    .options { display: grid; gap: 12px; }
+    .option-btn {
+      width: 100%; text-align: left; padding: 14px 16px;
+      display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+    }
+    .option-key {
+      width: 28px; height: 28px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.08); font-weight: 800; flex: 0 0 auto;
+    }
+    .option-btn.correct { border-color: rgba(53, 208, 127, 0.5); background: rgba(53, 208, 127, 0.12); }
+    .option-btn.correct .option-key { background: var(--good); color: #08110d; }
+    .option-btn.wrong { border-color: rgba(255, 107, 125, 0.5); background: rgba(255, 107, 125, 0.12); }
+    .option-btn.wrong .option-key { background: var(--bad); }
+    .option-btn:disabled { cursor: default; }
+    .explanation {
+      display: none; margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: rgba(87, 212, 198, 0.09); border: 1px solid rgba(87, 212, 198, 0.22);
+      color: #d7fff9; line-height: 1.6;
+    }
+    .explanation.visible { display: block; }
+    .result-card { padding: 24px; margin-top: 14px; }
+    .score {
+      font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1; margin: 6px 0 10px;
+      font-weight: 900; letter-spacing: -0.05em;
+    }
+    .muted { color: var(--muted); }
+    .domain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+    .domain-box {
+      padding: 14px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .domain-box strong { display: block; margin-bottom: 6px; }
+    .review-links a {
+      color: var(--text); text-decoration: none; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid rgba(180, 124, 255, 0.25); background: rgba(180, 124, 255, 0.1);
+    }
+    .review-links a:hover { border-color: rgba(180, 124, 255, 0.55); }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--panel-2); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 24px; border-radius: 12px;
+      font-size: 0.9rem; z-index: 1000; transition: opacity 0.3s ease;
+    }
+    .toast.hidden { display: none !important; }
+    @media (max-width: 640px) {
+      body { padding: 14px; }
+      .hero, .card, .result-card, .question-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
+
+    <section id="start-screen" class="screen active">
+      <div class="hero">
+        <div class="label">Acronym Drills</div>
+        <h1><span class="gradient">CompTIA A+ Acronyms</span><br />Quiz Trainer</h1>
+        <p class="subtext">
+          Master every acronym for Core 1 (220-1201) and Core 2 (220-1202). Study Mode shows explanations. Exam Mode simulates test pressure.
+        </p>
+        <div class="stats-row" id="saved-stats"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="label">Mode</div>
+          <div class="segmented" id="mode-buttons">
+            <button class="active" data-mode="study">Study Mode</button>
+            <button data-mode="exam">Exam Mode</button>
+          </div>
+          <p class="hero-note">Study Mode shows explanations right away. Exam Mode waits until the end.</p>
+        </div>
+
+        <div class="card">
+          <div class="label">Session Size</div>
+          <select id="question-count">
+            <option value="10">10 questions</option>
+            <option value="20" selected>20 questions</option>
+            <option value="30">30 questions</option>
+            <option value="50">50 questions</option>
+            <option value="0">All available</option>
+          </select>
+          <p class="hero-note" id="pool-note">Tip: use 10 for focused drills and 20 or All for deeper review.</p>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top: 18px;">
+        <button class="btn btn-primary" id="start-btn">Start Acronym Session</button>
+        <button class="btn btn-secondary" id="reset-progress-btn">Reset Saved Progress</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-top">
+        <div class="label">Live Session</div>
+        <h2 id="quiz-title">Acronym Drill</h2>
+        <p class="muted" id="quiz-subtitle">Question 1</p>
+        <div class="progress-shell">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill" id="correct-pill">Correct: 0</div>
+          <div class="stat-pill" id="wrong-pill">Wrong: 0</div>
+          <div class="stat-pill" id="mode-pill">Mode: Study</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-meta">
+          <span class="badge" id="category-badge">Category</span>
+          <span class="badge" id="question-badge">Q1</span>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options"></div>
+        <div class="explanation" id="explanation"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary hidden" id="next-btn">Next Question</button>
+        <button class="btn btn-secondary" id="quit-btn">Back To Menu</button>
+      </div>
+      <p class="hero-note">Keyboard: A, B, C, D to answer. Enter or Space for next question.</p>
+    </section>
+
+    <section id="results-screen" class="screen">
+      <div class="hero">
+        <div class="label">Results</div>
+        <h2>Session Complete</h2>
+        <div class="score" id="score-text">0%</div>
+        <p class="subtext" id="result-summary"></p>
+      </div>
+
+      <div class="result-card">
+        <div class="stats-row">
+          <div class="stat-pill" id="result-correct">Correct: 0</div>
+          <div class="stat-pill" id="result-wrong">Wrong: 0</div>
+          <div class="stat-pill" id="result-total">Total: 0</div>
+        </div>
+
+        <h3 style="margin-top: 20px; margin-bottom: 12px;">By Category</h3>
+        <div class="domain-grid" id="category-breakdown"></div>
+
+        <h3 style="margin-bottom: 12px;">Review Next</h3>
+        <div class="review-links" id="review-links"></div>
+
+        <div class="result-actions" style="margin-top: 20px;">
+          <button class="btn btn-primary" id="retry-btn">Retry Same Set</button>
+          <button class="btn btn-secondary" id="menu-btn">Back To Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // ── Networking ──
+      {
+        category: "Networking",
+        question: "What does DNS stand for?",
+        options: ["Digital Network Service", "Domain Name System", "Dynamic Node Service", "Data Network Standard"],
+        answer: 1,
+        explanation: "DNS (Domain Name System/Service) resolves human-readable domain names to IP addresses (port 53)."
+      },
+      {
+        category: "Networking",
+        question: "What does DHCP stand for?",
+        options: ["Dynamic Host Configuration Protocol", "Digital Host Control Protocol", "Distributed Host Configuration Process", "Dynamic Handshake Control Protocol"],
+        answer: 0,
+        explanation: "DHCP (Dynamic Host Configuration Protocol) automatically assigns IP addresses and network config to clients (ports 67/68)."
+      },
+      {
+        category: "Networking",
+        question: "What does HTTPS stand for?",
+        options: ["Hypertext Transfer Protocol Secure", "Hypertext Transfer Protocol Standard", "High Transfer Protocol Secure", "Hypertext Transmission Protocol Standard"],
+        answer: 0,
+        explanation: "HTTPS (Hypertext Transfer Protocol Secure) encrypts web traffic using TLS/SSL (port 443)."
+      },
+      {
+        category: "Networking",
+        question: "What does SFTP stand for?",
+        options: ["Secure File Transfer Protocol", "SSH File Transfer Protocol", "Standard File Transfer Protocol", "Simple File Transfer Protocol"],
+        answer: 1,
+        explanation: "SFTP (SSH File Transfer Protocol) provides secure file transfer over SSH (port 22). Not to be confused with FTPS."
+      },
+      {
+        category: "Networking",
+        question: "What does IMAP stand for?",
+        options: ["Internet Mail Access Protocol", "Instant Message Access Protocol", "Internet Message Access Protocol", "Integrated Mail Application Protocol"],
+        answer: 2,
+        explanation: "IMAP (Internet Message Access Protocol) retrieves email while keeping messages on the server (port 143)."
+      },
+      {
+        category: "Networking",
+        question: "What does SNMP stand for?",
+        options: ["Simple Network Management Protocol", "Secure Network Monitoring Protocol", "System Network Management Process", "Standard Network Maintenance Protocol"],
+        answer: 0,
+        explanation: "SNMP (Simple Network Management Protocol) monitors and manages network devices (ports 161/162)."
+      },
+      {
+        category: "Networking",
+        question: "What does LDAP stand for?",
+        options: ["Lightweight Directory Access Protocol", "Local Data Access Protocol", "Lightweight Database Access Protocol", "Logical Directory Authentication Protocol"],
+        answer: 0,
+        explanation: "LDAP (Lightweight Directory Access Protocol) accesses and maintains distributed directory information (port 389)."
+      },
+      {
+        category: "Networking",
+        question: "What does MAC (address) stand for?",
+        options: ["Machine Access Code", "Media Access Control", "Managed Address Configuration", "Multiple Access Channel"],
+        answer: 1,
+        explanation: "MAC (Media Access Control) is the hardware address burned into every NIC for local network identification."
+      },
+      {
+        category: "Networking",
+        question: "What does SSID stand for?",
+        options: ["Secure System Identifier", "Service Set Identifier", "Signal Strength Indicator", "Session Set ID"],
+        answer: 1,
+        explanation: "SSID (Service Set Identifier) is the name of a wireless network broadcast by an access point."
+      },
+      {
+        category: "Networking",
+        question: "What does VoIP stand for?",
+        options: ["Voice over Internet Protocol", "Video over IP", "Virtual Office IP", "Voice on Internet Platform"],
+        answer: 0,
+        explanation: "VoIP (Voice over IP) transmits voice communications over IP networks instead of analog phone lines."
+      },
+      {
+        category: "Networking",
+        question: "What does PoE stand for?",
+        options: ["Power over Ethernet", "Protocol of Ethernet", "Power on Equipment", "Port over Ethernet"],
+        answer: 0,
+        explanation: "PoE (Power over Ethernet) delivers electrical power to devices over standard Ethernet cabling."
+      },
+      {
+        category: "Networking",
+        question: "What does VLAN stand for?",
+        options: ["Virtual Local Area Network", "Very Large Area Network", "Virtual Logical Access Node", "Vertical LAN"],
+        answer: 0,
+        explanation: "VLAN (Virtual Local Area Network) logically segments a physical network to isolate traffic."
+      },
+      {
+        category: "Networking",
+        question: "What does ARP stand for?",
+        options: ["Address Resolution Protocol", "Automatic Routing Protocol", "Address Relay Process", "Application Resource Protocol"],
+        answer: 0,
+        explanation: "ARP (Address Resolution Protocol) resolves IP addresses to MAC addresses on a local network."
+      },
+      {
+        category: "Networking",
+        question: "What does ICMP stand for?",
+        options: ["Internet Control Message Protocol", "International Communication Management Protocol", "Integrated Circuit Message Protocol", "Internet Connection Management Process"],
+        answer: 0,
+        explanation: "ICMP (Internet Control Message Protocol) reports network errors and handles ping echo requests."
+      },
+      {
+        category: "Networking",
+        question: "Which protocol provides encrypted remote shell access?",
+        options: ["SSH", "RDP", "VNC", "Telnet"],
+        answer: 0,
+        explanation: "SSH (Secure Shell) provides encrypted remote command-line access (port 22). RDP and VNC are GUI remote access."
+      },
+      {
+        category: "Networking",
+        question: "What does SMTP stand for?",
+        options: ["Simple Mail Transfer Protocol", "Standard Message Transfer Protocol", "Secure Mail Transmission Protocol", "Server Message Transport Protocol"],
+        answer: 0,
+        explanation: "SMTP (Simple Mail Transfer Protocol) sends outgoing email between servers (ports 25, 587)."
+      },
+      {
+        category: "Networking",
+        question: "What does POP3 stand for?",
+        options: ["Post Office Protocol 3", "Point of Presence 3", "Packet Optimization Protocol 3", "Private Office Protocol 3"],
+        answer: 0,
+        explanation: "POP3 (Post Office Protocol 3) retrieves email, typically downloading and deleting from server (port 110)."
+      },
+      {
+        category: "Networking",
+        question: "What does TLS stand for?",
+        options: ["Transport Layer Security", "Transmission Level Security", "Transfer Layer Standard", "Transport Link Security"],
+        answer: 0,
+        explanation: "TLS (Transport Layer Security) encrypts communications over a network, replacing the deprecated SSL."
+      },
+      {
+        category: "Networking",
+        question: "What does VPN stand for?",
+        options: ["Virtual Private Network", "Verified Public Network", "Virtual Public Node", "Variable Protocol Network"],
+        answer: 0,
+        explanation: "VPN (Virtual Private Network) creates an encrypted tunnel through a public network for secure remote access."
+      },
+      {
+        category: "Networking",
+        question: "What does IPSec stand for?",
+        options: ["Internet Protocol Security", "Internal Protocol Security", "IP Security Extension", "Internet Protection Security"],
+        answer: 0,
+        explanation: "IPSec (Internet Protocol Security) is a suite of protocols encrypting IP packets for secure VPN communication."
+      },
+      {
+        category: "Networking",
+        question: "What does DSL stand for?",
+        options: ["Digital Subscriber Line", "Data Service Link", "Digital Signal Line", "Direct Service Line"],
+        answer: 0,
+        explanation: "DSL (Digital Subscriber Line) provides high-speed internet over traditional copper phone lines."
+      },
+      {
+        category: "Networking",
+        question: "What does MAN stand for?",
+        options: ["Metropolitan Area Network", "Medium Area Network", "Main Access Network", "Multiple Access Node"],
+        answer: 0,
+        explanation: "MAN (Metropolitan Area Network) spans a city or large campus."
+      },
+      {
+        category: "Networking",
+        question: "What does PAN stand for?",
+        options: ["Personal Area Network", "Private Access Network", "Public Area Network", "Peripheral Access Node"],
+        answer: 0,
+        explanation: "PAN (Personal Area Network) is a small network around one person, like Bluetooth or USB."
+      },
+      // ── Hardware ──
+      {
+        category: "Hardware",
+        question: "What does CPU stand for?",
+        options: ["Central Processing Unit", "Core Program Unit", "Computer Primary Unit", "Central Program Utility"],
+        answer: 0,
+        explanation: "CPU (Central Processing Unit) is the primary compute chip executing instructions, containing cores and cache."
+      },
+      {
+        category: "Hardware",
+        question: "What does GPU stand for?",
+        options: ["Graphics Processing Unit", "General Processing Unit", "Graphical Program Utility", "Graphics Performance Unit"],
+        answer: 0,
+        explanation: "GPU (Graphics Processing Unit) is a dedicated processor for rendering graphics and parallel computation."
+      },
+      {
+        category: "Hardware",
+        question: "What does ALU stand for?",
+        options: ["Arithmetic Logic Unit", "Algorithmic Logic Unit", "Automated Logic Unit", "Advanced Logic Utility"],
+        answer: 0,
+        explanation: "ALU (Arithmetic Logic Unit) is the CPU component that performs arithmetic and logical operations."
+      },
+      {
+        category: "Hardware",
+        question: "What does PSU stand for?",
+        options: ["Power Supply Unit", "Primary Switching Unit", "Power Service Utility", "Processor Supply Unit"],
+        answer: 0,
+        explanation: "PSU (Power Supply Unit) converts AC wall power to the DC voltages needed by computer components."
+      },
+      {
+        category: "Hardware",
+        question: "What does UPS stand for?",
+        options: ["Uninterruptible Power Supply", "Universal Power System", "Unified Power Source", "Utility Power Supply"],
+        answer: 0,
+        explanation: "UPS (Uninterruptible Power Supply) provides battery backup and surge protection during power outages."
+      },
+      {
+        category: "Hardware",
+        question: "What does BIOS stand for?",
+        options: ["Basic Input/Output System", "Binary Input Output Standard", "Built-In Operating System", "Basic Integrated Output System"],
+        answer: 0,
+        explanation: "BIOS (Basic Input/Output System) is legacy firmware that initializes hardware and boots the OS."
+      },
+      {
+        category: "Hardware",
+        question: "What does UEFI stand for?",
+        options: ["Unified Extensible Firmware Interface", "Universal Extensible Firmware Interface", "Unified Enhanced Firmware Integration", "Universal EFI"],
+        answer: 0,
+        explanation: "UEFI (Unified Extensible Firmware Interface) is the modern replacement for BIOS with GUI, secure boot, and faster startup."
+      },
+      {
+        category: "Hardware",
+        question: "What does POST stand for?",
+        options: ["Power-On Self Test", "Post-Operation System Test", "Primary Operating System Test", "Power-Off System Test"],
+        answer: 0,
+        explanation: "POST (Power-On Self Test) is the diagnostic sequence run by firmware at startup to verify hardware function."
+      },
+      {
+        category: "Hardware",
+        question: "What does TPM stand for?",
+        options: ["Trusted Platform Module", "Technical Process Manager", "Transaction Processing Module", "Trusted Power Management"],
+        answer: 0,
+        explanation: "TPM (Trusted Platform Module) is a dedicated crypto-processor enabling BitLocker, Secure Boot, and other hardware-level security."
+      },
+      {
+        category: "Hardware",
+        question: "What does PCIe stand for?",
+        options: ["Peripheral Component Interconnect Express", "Primary Card Interface Express", "Processor Component Interconnect Express", "Peripheral Connection Interface Express"],
+        answer: 0,
+        explanation: "PCIe (Peripheral Component Interconnect Express) is a high-speed serial expansion bus for GPUs, SSDs, and add-on cards."
+      },
+      {
+        category: "Hardware",
+        question: "What does SATA stand for?",
+        options: ["Serial Advanced Technology Attachment", "Standard AT Attachment", "System Advanced Technology Adapter", "Serial AT Adapter"],
+        answer: 0,
+        explanation: "SATA (Serial Advanced Technology Attachment) is the interface for connecting storage drives (up to 6 Gb/s)."
+      },
+      {
+        category: "Hardware",
+        question: "What does DIMM stand for?",
+        options: ["Dual Inline Memory Module", "Dual Integrated Memory Module", "Digital Inline Memory Module", "Dual Input Memory Module"],
+        answer: 0,
+        explanation: "DIMM (Dual Inline Memory Module) is the standard desktop RAM stick with a 64-bit data path."
+      },
+      {
+        category: "Hardware",
+        question: "What does SO-DIMM stand for?",
+        options: ["Small Outline DIMM", "Standard Outline DIMM", "System Onboard DIMM", "Serial Output DIMM"],
+        answer: 0,
+        explanation: "SO-DIMM (Small Outline DIMM) is the compact RAM module used in laptops and small-form-factor systems."
+      },
+      {
+        category: "Hardware",
+        question: "What does DDR stand for?",
+        options: ["Double Data Rate", "Dual Data Register", "Digital Data Rate", "Direct Data Routing"],
+        answer: 0,
+        explanation: "DDR (Double Data Rate) memory transfers data on both clock edges. Versions include DDR3, DDR4, and DDR5."
+      },
+      {
+        category: "Hardware",
+        question: "What does ECC (memory) stand for?",
+        options: ["Error-Correcting Code", "Enhanced Computer Cache", "Extended Control Code", "Error Check Cycle"],
+        answer: 0,
+        explanation: "ECC (Error-Correcting Code) memory detects and corrects single-bit errors, commonly used in servers."
+      },
+      {
+        category: "Hardware",
+        question: "What does CMOS stand for?",
+        options: ["Complementary Metal-Oxide Semiconductor", "Central Memory Operating System", "Computer Memory Output System", "Control Management Operating System"],
+        answer: 0,
+        explanation: "CMOS is small battery-backed memory storing BIOS/UEFI settings and the system clock."
+      },
+      // ── Storage ──
+      {
+        category: "Storage",
+        question: "What does HDD stand for?",
+        options: ["Hard Disk Drive", "High Density Disk", "Hybrid Data Drive", "Hard Drive Device"],
+        answer: 0,
+        explanation: "HDD (Hard Disk Drive) uses magnetic spinning platters for storage. Slower but cheaper per GB than SSD."
+      },
+      {
+        category: "Storage",
+        question: "What does SSD stand for?",
+        options: ["Solid-State Drive", "Super Speed Disk", "System Storage Device", "Sequential Storage Drive"],
+        answer: 0,
+        explanation: "SSD (Solid-State Drive) uses flash memory with no moving parts for faster boot and load times."
+      },
+      {
+        category: "Storage",
+        question: "What does NVMe stand for?",
+        options: ["Non-Volatile Memory Express", "Network Volume Management Extension", "Non-Volatile Main Expansion", "New Volatile Memory Express"],
+        answer: 0,
+        explanation: "NVMe (Non-Volatile Memory Express) is a protocol for SSDs over PCIe, much faster than SATA (up to 7 GB/s)."
+      },
+      {
+        category: "Storage",
+        question: "What does S.M.A.R.T. stand for?",
+        options: ["Self-Monitoring Analysis and Reporting Technology", "System Management and Recovery Tool", "Storage Monitoring and Reporting Technology", "Self-Maintenance and Repair Technology"],
+        answer: 0,
+        explanation: "S.M.A.R.T. (Self-Monitoring Analysis and Reporting Technology) predicts impending drive failures through attribute monitoring."
+      },
+      {
+        category: "Storage",
+        question: "What does RAID stand for?",
+        options: ["Redundant Array of Independent Disks", "Rapid Access for Independent Drives", "Reliable Array of Integrated Disks", "Redundant Array of Integrated Devices"],
+        answer: 0,
+        explanation: "RAID combines multiple drives for performance (striping), redundancy (mirroring/parity), or both."
+      },
+      {
+        category: "Storage",
+        question: "What does JBOD stand for?",
+        options: ["Just a Bunch of Disks", "Journaled Block Object Device", "Joined Block Operation Disk", "Just a Buffer of Drives"],
+        answer: 0,
+        explanation: "JBOD (Just a Bunch of Disks) treats multiple drives as individual volumes or spans them without RAID."
+      },
+      {
+        category: "Storage",
+        question: "What does NAS stand for?",
+        options: ["Network-Attached Storage", "Network Access Server", "Nonvolatile Access Storage", "Network Application System"],
+        answer: 0,
+        explanation: "NAS (Network-Attached Storage) provides file-level storage access over the network via SMB/NFS."
+      },
+      {
+        category: "Storage",
+        question: "What does SAN stand for?",
+        options: ["Storage Area Network", "System Access Network", "Server Area Network", "Secure Access Network"],
+        answer: 0,
+        explanation: "SAN (Storage Area Network) is a high-speed dedicated network providing block-level storage access."
+      },
+      // ── Security ──
+      {
+        category: "Security",
+        question: "What does ACL stand for?",
+        options: ["Access Control List", "Authentication Control Layer", "Access Configuration List", "Application Control List"],
+        answer: 0,
+        explanation: "ACL (Access Control List) defines which users or processes have access to resources and what actions they can take."
+      },
+      {
+        category: "Security",
+        question: "What does MFA stand for?",
+        options: ["Multi-Factor Authentication", "Multi-Function Access", "Mandatory File Access", "Main Factor Authentication"],
+        answer: 0,
+        explanation: "MFA (Multi-Factor Authentication) requires two or more factors: something you know, have, or are."
+      },
+      {
+        category: "Security",
+        question: "What does NAC stand for?",
+        options: ["Network Access Control", "Network Authentication Certificate", "Node Access Control", "Network Authorization Check"],
+        answer: 0,
+        explanation: "NAC (Network Access Control) enforces security policies controlling which devices can access the network."
+      },
+      {
+        category: "Security",
+        question: "What does AUP stand for?",
+        options: ["Acceptable Use Policy", "Automated User Protocol", "Access User Permission", "Application User Policy"],
+        answer: 0,
+        explanation: "AUP (Acceptable Use Policy) defines permitted and prohibited uses of organizational IT resources."
+      },
+      {
+        category: "Security",
+        question: "What does NDA stand for?",
+        options: ["Non-Disclosure Agreement", "Network Data Access", "Non-Distributed Agreement", "National Data Authorization"],
+        answer: 0,
+        explanation: "NDA (Non-Disclosure Agreement) is a legal contract protecting confidential information from being shared."
+      },
+      {
+        category: "Security",
+        question: "What does SLA stand for?",
+        options: ["Service Level Agreement", "System Licensing Agreement", "Secure Layer Authentication", "Service Layer Architecture"],
+        answer: 0,
+        explanation: "SLA (Service Level Agreement) defines expected service levels, uptime guarantees, and penalties."
+      },
+      {
+        category: "Security",
+        question: "What does DoS stand for?",
+        options: ["Denial of Service", "Data Overload System", "Denial of Security", "Digital Offense System"],
+        answer: 0,
+        explanation: "DoS (Denial of Service) floods a target with traffic to make it unavailable to legitimate users."
+      },
+      {
+        category: "Security",
+        question: "What does SQLi stand for?",
+        options: ["SQL Injection", "Secure Query Language Integration", "Structured Language Insertion", "SQL Interception"],
+        answer: 0,
+        explanation: "SQLi (SQL Injection) injects malicious SQL queries into input fields to manipulate databases."
+      },
+      {
+        category: "Security",
+        question: "What does XSS stand for?",
+        options: ["Cross-Site Scripting", "XML Secure Script", "Extended Site Security", "Cross-System Script"],
+        answer: 0,
+        explanation: "XSS (Cross-Site Scripting) injects malicious scripts into web pages viewed by other users."
+      },
+      {
+        category: "Security",
+        question: "What does CSRF stand for?",
+        options: ["Cross-Site Request Forgery", "Client-Server Request Function", "Cross-System Resource Failure", "Certificate Signing Request Forgery"],
+        answer: 0,
+        explanation: "CSRF (Cross-Site Request Forgery) forces authenticated users to execute unwanted actions on a web app."
+      },
+      {
+        category: "Security",
+        question: "What does WPA2 stand for?",
+        options: ["Wi-Fi Protected Access 2", "Wireless Protocol Authentication 2", "Wired Protected Access 2", "Wireless Public Access 2"],
+        answer: 0,
+        explanation: "WPA2 (Wi-Fi Protected Access 2) is the current wireless security standard using AES-CCMP encryption."
+      },
+      {
+        category: "Security",
+        question: "What does WEP stand for?",
+        options: ["Wired Equivalent Privacy", "Wireless Encryption Protocol", "Wi-Fi Enhanced Protection", "Wired Encryption Privacy"],
+        answer: 0,
+        explanation: "WEP (Wired Equivalent Privacy) is a broken legacy wireless encryption that is trivial to crack and should never be used."
+      },
+      {
+        category: "Security",
+        question: "What does AES stand for?",
+        options: ["Advanced Encryption Standard", "Automated Encryption System", "Algorithmic Encryption Standard", "Advanced Encoding Security"],
+        answer: 0,
+        explanation: "AES (Advanced Encryption Standard) is a symmetric block cipher used in WPA2, BitLocker, and file encryption (128/256-bit)."
+      },
+      {
+        category: "Security",
+        question: "What does EAP stand for?",
+        options: ["Extensible Authentication Protocol", "Enhanced Access Process", "External Authentication Protocol", "Encrypted Application Protocol"],
+        answer: 0,
+        explanation: "EAP (Extensible Authentication Protocol) is an authentication framework used in wireless networks and VPNs."
+      },
+      {
+        category: "Security",
+        question: "What does RADIUS stand for?",
+        options: ["Remote Authentication Dial-In User Service", "Remote Access Directory Integration Service", "Rapid Authentication for Dial-Up Systems", "Remote Authorization and Directory User Service"],
+        answer: 0,
+        explanation: "RADIUS centralizes AAA (Authentication, Authorization, Accounting) for network access control."
+      },
+      // ── Display/Video ──
+      {
+        category: "Display",
+        question: "What does HDMI stand for?",
+        options: ["High-Definition Multimedia Interface", "High-Density Media Interface", "High-Definition Media Integration", "High-Speed Digital Media Interface"],
+        answer: 0,
+        explanation: "HDMI (High-Definition Multimedia Interface) carries both video and audio over a single digital cable."
+      },
+      {
+        category: "Display",
+        question: "What does DVI stand for?",
+        options: ["Digital Visual Interface", "Digital Video Integration", "Dual Video Interface", "Digital Virtual Interface"],
+        answer: 0,
+        explanation: "DVI (Digital Visual Interface) carries digital video; variants include DVI-D (digital only), DVI-A (analog), DVI-I (integrated)."
+      },
+      {
+        category: "Display",
+        question: "What does VGA stand for?",
+        options: ["Video Graphics Array", "Variable Graphics Adapter", "Virtual Graphics Array", "Video Grid Array"],
+        answer: 0,
+        explanation: "VGA (Video Graphics Array) is a legacy 15-pin analog video connector being phased out in favor of digital interfaces."
+      },
+      {
+        category: "Display",
+        question: "What does OLED stand for?",
+        options: ["Organic Light-Emitting Diode", "Optical Light-Emitting Display", "Organic LED Display", "Optimized Light-Emitting Diode"],
+        answer: 0,
+        explanation: "OLED pixels emit their own light, enabling true blacks and thin displays. No backlight needed."
+      },
+      {
+        category: "Display",
+        question: "What does IPS (display) stand for?",
+        options: ["In-Plane Switching", "Image Positioning System", "Integrated Panel Surface", "Internal Positioning Screen"],
+        answer: 0,
+        explanation: "IPS (In-Plane Switching) is an LCD panel type known for wide viewing angles and accurate color."
+      },
+      {
+        category: "Display",
+        question: "What does S/PDIF stand for?",
+        options: ["Sony/Philips Digital Interface", "Standard Protocol Digital Interface", "Serial Port Digital Interface", "Synchronized Pulse Digital Interface"],
+        answer: 0,
+        explanation: "S/PDIF (Sony/Philips Digital Interface) transmits digital audio over optical or coaxial cables."
+      },
+      // ── Mobile/Wireless ──
+      {
+        category: "Mobile",
+        question: "What does RFID stand for?",
+        options: ["Radio-Frequency Identification", "Remote Field Identification", "Radio Frequency Interference Detection", "Real-Time Frequency ID"],
+        answer: 0,
+        explanation: "RFID (Radio-Frequency Identification) uses wireless tags and readers for asset tracking, access cards, and inventory."
+      },
+      {
+        category: "Mobile",
+        question: "What does NFC stand for?",
+        options: ["Near-Field Communication", "Network Frequency Control", "Near-Frequency Connection", "National Frequency Code"],
+        answer: 0,
+        explanation: "NFC (Near-Field Communication) is a short-range wireless technology (4 cm) for contactless payments and data exchange."
+      },
+      {
+        category: "Mobile",
+        question: "What does SIM stand for?",
+        options: ["Subscriber Identity Module", "System Information Manager", "Signal Integrity Module", "Subscriber Interface Module"],
+        answer: 0,
+        explanation: "SIM (Subscriber Identity Module) stores the subscriber identity, contacts, and network authentication keys."
+      },
+      {
+        category: "Mobile",
+        question: "What does IMEI stand for?",
+        options: ["International Mobile Equipment Identity", "Integrated Mobile Equipment Identifier", "Internal Mobile Exchange Identity", "International Mobile Encryption Identifier"],
+        answer: 0,
+        explanation: "IMEI is a unique 15-digit number identifying the physical mobile device, used to block stolen phones."
+      },
+      {
+        category: "Mobile",
+        question: "What does eSIM stand for?",
+        options: ["Embedded SIM", "Extended SIM", "Electronic SIM", "Enhanced Subscriber Identity Module"],
+        answer: 0,
+        explanation: "eSIM (Embedded SIM) is a programmable SIM embedded in the device, with no physical card needed and multiple profile support."
+      },
+      {
+        category: "Mobile",
+        question: "What does GPS stand for?",
+        options: ["Global Positioning System", "General Positioning Service", "Global Protocol System", "Geographic Positioning Standard"],
+        answer: 0,
+        explanation: "GPS (Global Positioning System) provides satellite-based positioning, navigation, and timing data worldwide."
+      },
+      // ── Print/Document ──
+      {
+        category: "Print",
+        question: "What does MFP stand for?",
+        options: ["Multi-Function Printer", "Multi-Function Peripheral", "Main File Processor", "Modular Function Printer"],
+        answer: 0,
+        explanation: "MFP (Multi-Function Printer) combines printing, scanning, copying, and often faxing into a single device. MFD/MFP/AIO are used interchangeably."
+      },
+      {
+        category: "Print",
+        question: "What does ADF stand for?",
+        options: ["Automatic Document Feeder", "Advanced Document Format", "Automated Data Feeder", "Active Document Feeder"],
+        answer: 0,
+        explanation: "ADF (Automatic Document Feeder) feeds multi-page documents into a scanner or copier automatically."
+      },
+      {
+        category: "Print",
+        question: "What does SMB stand for?",
+        options: ["Server Message Block", "System Message Buffer", "Service Management Block", "Standard Message Broadcast"],
+        answer: 0,
+        explanation: "SMB (Server Message Block) is the Windows network file and printer sharing protocol (port 445)."
+      },
+      // ── Software/OS ──
+      {
+        category: "Software",
+        question: "What does OS stand for?",
+        options: ["Operating System", "Operational Service", "Open System", "Output Standard"],
+        answer: 0,
+        explanation: "OS (Operating System) manages hardware resources and runs applications (Windows, macOS, Linux)."
+      },
+      {
+        category: "Software",
+        question: "What does API stand for?",
+        options: ["Application Programming Interface", "Automated Program Integration", "Application Process Interface", "Advanced Programming Interface"],
+        answer: 0,
+        explanation: "API (Application Programming Interface) allows software components to communicate and exchange data."
+      },
+      {
+        category: "Software",
+        question: "What does NTFS stand for?",
+        options: ["New Technology File System", "Network Transfer File System", "NT File System Standard", "Native Technology File System"],
+        answer: 0,
+        explanation: "NTFS (New Technology File System) is the modern Windows file system supporting permissions, encryption, and compression."
+      },
+      {
+        category: "Software",
+        question: "What does GPT (partition) stand for?",
+        options: ["GUID Partition Table", "General Partition Table", "Global Partition Tool", "Graphical Partition Table"],
+        answer: 0,
+        explanation: "GPT (GUID Partition Table) is the modern partition scheme supporting 128+ partitions and disks over 2 TB. Requires UEFI."
+      },
+      {
+        category: "Software",
+        question: "What does MBR stand for?",
+        options: ["Master Boot Record", "Main Boot Register", "Master Boot Routine", "Memory Boot Record"],
+        answer: 0,
+        explanation: "MBR (Master Boot Record) is the legacy partition scheme limited to 4 primary partitions and 2 TB max disk size."
+      },
+      // Source: ExamCompass Acronyms Quiz Parts 2-8 (missed questions)
+      {
+        category: "Networking",
+        question: "What does LAN stand for?",
+        options: ["Large Area Network", "Local Area Network", "Logical Access Node", "Long-Range Area Network"],
+        answer: 1,
+        explanation: "LAN (Local Area Network) connects computers within a small area like a building or office."
+      },
+      {
+        category: "Networking",
+        question: "What does WAN stand for?",
+        options: ["Wireless Access Node", "Wide Area Network", "Web Access Network", "Workstation Area Network"],
+        answer: 1,
+        explanation: "WAN (Wide Area Network) spans large geographic areas and connects multiple LANs. The Internet is the largest WAN."
+      },
+      {
+        category: "Networking",
+        question: "What does WLAN stand for?",
+        options: ["Wide Local Area Network", "Wireless Local Area Network", "Web Local Access Network", "Wired LAN"],
+        answer: 1,
+        explanation: "WLAN (Wireless Local Area Network) uses high-frequency radio waves to connect devices without cables."
+      },
+      {
+        category: "Networking",
+        question: "What does SOHO stand for?",
+        options: ["Small Office/Home Office", "Single Operation Host Office", "System of Home Operations", "Standard Office Hosting Option"],
+        answer: 0,
+        explanation: "SOHO (Small Office/Home Office) refers to a small business or home network environment."
+      },
+      {
+        category: "Networking",
+        question: "What does MX (record) stand for?",
+        options: ["Mail Exchange", "Message XML", "Master Index", "Media Exchange"],
+        answer: 0,
+        explanation: "MX (Mail Exchange) records map a domain to its mail servers so email gets delivered to the right host."
+      },
+      {
+        category: "Networking",
+        question: "What does SPF stand for?",
+        options: ["Sender Policy Framework", "Secure Packet Filter", "Simple Protocol Format", "Server Port Forwarding"],
+        answer: 0,
+        explanation: "SPF (Sender Policy Framework) is a DNS TXT record listing IPs authorized to send email for a domain."
+      },
+      {
+        category: "Networking",
+        question: "What does VNC stand for?",
+        options: ["Virtual Network Computing", "Verified Network Connection", "Visual Node Control", "Variable Network Channel"],
+        answer: 0,
+        explanation: "VNC (Virtual Network Computing) provides platform-independent remote GUI desktop access (port 5900)."
+      },
+      {
+        category: "Networking",
+        question: "What does UPnP stand for?",
+        options: ["Universal Plug and Play", "Unified Network Protocol", "User Node Processing", "Universal Port and Protocol"],
+        answer: 0,
+        explanation: "UPnP (Universal Plug and Play) allows devices to dynamically join a network, autoconfigure, and discover other devices."
+      },
+      {
+        category: "Networking",
+        question: "What does NTP stand for?",
+        options: ["Network Time Protocol", "Network Transfer Process", "Node Transmission Protocol", "Name Translation Protocol"],
+        answer: 0,
+        explanation: "NTP (Network Time Protocol) synchronizes clocks over a computer network (port 123)."
+      },
+      {
+        category: "Networking",
+        question: "What does QoS stand for?",
+        options: ["Quality of Service", "Query of Service", "Queue Optimization Standard", "Quick Operation System"],
+        answer: 0,
+        explanation: "QoS (Quality of Service) allows network administrators to prioritize certain types of network traffic."
+      },
+      {
+        category: "Security",
+        question: "What does ESD stand for?",
+        options: ["Electrostatic Discharge", "Electronic System Diagnostics", "External Storage Device", "Enhanced Security Domain"],
+        answer: 0,
+        explanation: "ESD (Electrostatic Discharge) is a sudden flow of static electricity that can damage computer components. Antistatic wrist straps and mats prevent it."
+      },
+      {
+        category: "Security",
+        question: "What does EFS stand for?",
+        options: ["Encrypting File System", "Extended File System", "External File Security", "Encrypted File Standard"],
+        answer: 0,
+        explanation: "EFS (Encrypting File System) is a Windows component that enables encryption of individual files and folders."
+      },
+      {
+        category: "Security",
+        question: "What does DLP stand for?",
+        options: ["Data Loss Prevention", "Digital Logic Protection", "Dynamic Link Protocol", "Data Level Policy"],
+        answer: 0,
+        explanation: "DLP (Data Loss Prevention) detects and prevents unauthorized use or transmission of confidential information."
+      },
+      {
+        category: "Security",
+        question: "What does PUP stand for?",
+        options: ["Potentially Unwanted Program", "Primary User Process", "Personal Utility Program", "Protected User Profile"],
+        answer: 0,
+        explanation: "PUP (Potentially Unwanted Program) is software that may affect security/performance, often bundled with other apps and installed without full informed consent."
+      },
+      {
+        category: "Security",
+        question: "What does BEC stand for?",
+        options: ["Business Email Compromise", "Broadcast Encryption Code", "Basic Error Check", "Browser Extension Control"],
+        answer: 0,
+        explanation: "BEC (Business Email Compromise) is a cyberattack where an attacker impersonates a business contact via email to trick employees into transferring funds or sharing sensitive data."
+      },
+      {
+        category: "Security",
+        question: "What does IAM stand for?",
+        options: ["Identity and Access Management", "Integrated Application Manager", "Internet Authentication Model", "Information Asset Management"],
+        answer: 0,
+        explanation: "IAM (Identity and Access Management) manages user identities, authentication, and authorization within an organization."
+      },
+      {
+        category: "Security",
+        question: "What does OTP stand for?",
+        options: ["One-Time Password", "Open Transmission Protocol", "Object Transfer Process", "Operating System Token"],
+        answer: 0,
+        explanation: "OTP (One-Time Password) is a temporary code used to verify user identity for ephemeral access, often sent via SMS or authenticator app."
+      },
+      {
+        category: "Security",
+        question: "What does MDR stand for?",
+        options: ["Managed Detection and Response", "Malware Detection and Removal", "Multi-factor Defense Response", "Monitoring and Data Recovery"],
+        answer: 0,
+        explanation: "MDR (Managed Detection and Response) is a cybersecurity service offering continuous monitoring, threat detection, and response, typically managed by a third party."
+      },
+      {
+        category: "Security",
+        question: "What does PAM stand for?",
+        options: ["Privileged Access Management", "Private Authentication Module", "Password Access Manager", "Primary Account Management"],
+        answer: 0,
+        explanation: "PAM (Privileged Access Management) manages users with elevated privileges on critical systems."
+      },
+      {
+        category: "Security",
+        question: "What does HSM stand for?",
+        options: ["Hardware Security Module", "High-Speed Memory", "Host Security Manager", "Hardware System Monitor"],
+        answer: 0,
+        explanation: "HSM (Hardware Security Module) is dedicated hardware (often with software/firmware) for cryptographic key management and encryption."
+      },
+      {
+        category: "Security",
+        question: "What does TOTP stand for?",
+        options: ["Time-based One-Time Password", "Token Over Transfer Protocol", "Temporary Online Transaction Password", "Two-Factor Token Protocol"],
+        answer: 0,
+        explanation: "TOTP (Time-based One-Time Password) generates temporary passwords based on the current time and a shared secret key."
+      },
+      {
+        category: "Security",
+        question: "What does TKIP stand for?",
+        options: ["Temporal Key Integrity Protocol", "Transfer Key Internet Protocol", "Total Key Integration Process", "Transmission Key Integrity Protocol"],
+        answer: 0,
+        explanation: "TKIP (Temporal Key Integrity Protocol) was introduced with WPA as a replacement for WEP's broken encryption."
+      },
+      {
+        category: "Security",
+        question: "What does XDR stand for?",
+        options: ["Extended Detection and Response", "Cross-Domain Resolution", "External Data Response", "Extreme Defense Runtime"],
+        answer: 0,
+        explanation: "XDR (Extended Detection and Response) combines data from multiple security tools for comprehensive threat detection across endpoints, networks, and cloud."
+      },
+      {
+        category: "Security",
+        question: "What does UTM stand for?",
+        options: ["Unified Threat Management", "Universal Traffic Monitor", "User Token Management", "Unified Transmission Module"],
+        answer: 0,
+        explanation: "UTM (Unified Threat Management) provides a single point of protection against various types of network threats."
+      },
+      {
+        category: "Security",
+        question: "What does SSO stand for?",
+        options: ["Single Sign-On", "Secure System Operation", "Session Security Option", "System Sign-Off"],
+        answer: 0,
+        explanation: "SSO (Single Sign-On) allows a user to access multiple systems after a single login on one component."
+      },
+      {
+        category: "Security",
+        question: "What does BYOD stand for?",
+        options: ["Bring Your Own Device", "Build Your Own Desktop", "Backup Your Own Data", "Binary Output Device"],
+        answer: 0,
+        explanation: "BYOD (Bring Your Own Device) allows employees to use personal mobile devices for accessing company data and applications."
+      },
+      {
+        category: "Security",
+        question: "What does UAC stand for?",
+        options: ["User Account Control", "Universal Access Code", "Unified Authentication Check", "User Authorization Control"],
+        answer: 0,
+        explanation: "UAC (User Account Control) is a Windows feature that lets users run programs with the security privileges of another user."
+      },
+      {
+        category: "Storage",
+        question: "What does SCSI stand for?",
+        options: ["Small Computer System Interface", "Serial Computer Storage Interface", "System Control and Storage Interface", "Secondary Computer System Interface"],
+        answer: 0,
+        explanation: "SCSI (Small Computer System Interface) is a set of parallel interface standards for connecting peripheral devices."
+      },
+      {
+        category: "Storage",
+        question: "What does GFS (backup) stand for?",
+        options: ["Grandfather-Father-Son", "Global File System", "General File Storage", "Guaranteed File Safety"],
+        answer: 0,
+        explanation: "GFS (Grandfather-Father-Son) is a backup rotation scheme using daily, weekly, and monthly backup sets."
+      },
+      {
+        category: "Storage",
+        question: "What does IOPS stand for?",
+        options: ["Input/Output Operations Per Second", "Integrated Output Processing System", "Input/Output Port Standard", "Internal Operating Performance Score"],
+        answer: 0,
+        explanation: "IOPS (Input/Output Operations Per Second) is a metric measuring storage drive performance, useful for diagnosing declining drive speed."
+      },
+      {
+        category: "Storage",
+        question: "What does M.2 refer to?",
+        options: ["An SSD form factor", "A RAM type", "A network cable standard", "A CPU socket"],
+        answer: 0,
+        explanation: "M.2 is a compact SSD form factor. It superseded mSATA and supports both SATA and NVMe protocols."
+      },
+      {
+        category: "Hardware",
+        question: "What does RISC stand for?",
+        options: ["Reduced Instruction Set Computer", "Redundant Integrated System Circuit", "Random Instruction Set Code", "Remote Interface System Controller"],
+        answer: 0,
+        explanation: "RISC (Reduced Instruction Set Computer) simplifies the instruction set to enhance processing efficiency, commonly used in ARM processors."
+      },
+      {
+        category: "Hardware",
+        question: "What does ISO (organization) stand for?",
+        options: ["International Organization for Standardization", "Integrated Systems Operation", "Industry Standards Office", "Information Security Oversight"],
+        answer: 0,
+        explanation: "ISO (International Organization for Standardization) is a global standards body composed of national standards organizations."
+      },
+      {
+        category: "Hardware",
+        question: "What does EOL stand for?",
+        options: ["End of Life", "End of License", "Entry-Level Operation", "Endpoint of Line"],
+        answer: 0,
+        explanation: "EOL (End of Life) marks the phase when a product is no longer being produced or sold by the manufacturer."
+      },
+      {
+        category: "Display",
+        question: "What does DVI-A stand for?",
+        options: ["Digital Visual Interface - Analog", "Digital Video Interface - Advanced", "Dual Video Input - Audio", "Digital Visual Integration - Analog"],
+        answer: 0,
+        explanation: "DVI-A (Digital Visual Interface - Analog) transmits analog signals only. DVI-D is digital-only, DVI-I supports both."
+      },
+      {
+        category: "Display",
+        question: "What does DVI-D stand for?",
+        options: ["Digital Visual Interface - Digital", "Dual Video Integration - Digital", "Digital Visual Input - Display", "Direct Video Interface - Digital"],
+        answer: 0,
+        explanation: "DVI-D (Digital Visual Interface - Digital) transmits digital signals only. DVI-A is analog-only, DVI-I supports both."
+      },
+      {
+        category: "Cloud",
+        question: "What does XaaS stand for?",
+        options: ["Anything as a Service", "Xen as a Service", "Xerox as a Service", "Extended Application Service"],
+        answer: 0,
+        explanation: "XaaS (Anything as a Service) refers to the broad delivery of computing services including SaaS, PaaS, and IaaS."
+      },
+      {
+        category: "Cloud",
+        question: "What does VDI stand for?",
+        options: ["Virtual Desktop Infrastructure", "Virtual Drive Interface", "Video Display Integration", "Verified Desktop Identity"],
+        answer: 0,
+        explanation: "VDI (Virtual Desktop Infrastructure) delivers hosted desktop environments to thin clients or remote users."
+      },
+      {
+        category: "Cloud",
+        question: "What does MDM stand for?",
+        options: ["Mobile Device Management", "Master Data Management", "Managed Desktop Model", "Multi-Device Monitoring"],
+        answer: 0,
+        explanation: "MDM (Mobile Device Management) allows centralized control over configuration, monitoring, and security of mobile devices in an organization."
+      },
+      {
+        category: "Software",
+        question: "What does MMC stand for?",
+        options: ["Microsoft Management Console", "Memory Management Controller", "Multi-Media Card", "Microsoft Media Center"],
+        answer: 0,
+        explanation: "MMC (Microsoft Management Console) hosts administrative snap-ins like Device Manager, Disk Management, and Group Policy Editor."
+      },
+      {
+        category: "Software",
+        question: "What does MSDS stand for?",
+        options: ["Material Safety Data Sheet", "Microsoft System Deployment Service", "Managed Software Distribution System", "Memory Storage Device Standard"],
+        answer: 0,
+        explanation: "MSDS (Material Safety Data Sheet) documents safety information, hazards, and handling instructions for chemicals and materials."
+      },
+      {
+        category: "Software",
+        question: "What does PII stand for?",
+        options: ["Personally Identifiable Information", "Primary Input Interface", "Protected Identity Infrastructure", "Program Integration Identifier"],
+        answer: 0,
+        explanation: "PII (Personally Identifiable Information) is any data that can uniquely identify an individual, such as name, SSN, or address."
+      },
+      {
+        category: "Software",
+        question: "What does SOP stand for?",
+        options: ["Standard Operating Procedure", "System Operation Protocol", "Service Oriented Process", "Software Optimization Plan"],
+        answer: 0,
+        explanation: "SOP (Standard Operating Procedure) is a documented set of instructions ensuring consistent execution of routine tasks."
+      },
+      {
+        category: "Software",
+        question: "What does VM stand for?",
+        options: ["Virtual Machine", "Volume Manager", "Verified Memory", "Variable Module"],
+        answer: 0,
+        explanation: "VM (Virtual Machine) is software that emulates a physical computer, running its own operating system and applications."
+      }
+    ];
+
+    const cats = {};
+    QUESTIONS.forEach((q, i) => {
+      q.id = i;
+      if (!cats[q.category]) cats[q.category] = 0;
+      cats[q.category] += 1;
+    });
+
+    const STORAGE_KEY = "compTIA-acronyms-quiz-progress";
+
+    const el = {
+      start: document.getElementById("start-screen"),
+      quiz: document.getElementById("quiz-screen"),
+      results: document.getElementById("results-screen"),
+      savedStats: document.getElementById("saved-stats"),
+      progressBar: document.getElementById("progress-bar"),
+      quizTitle: document.getElementById("quiz-title"),
+      quizSubtitle: document.getElementById("quiz-subtitle"),
+      correctPill: document.getElementById("correct-pill"),
+      wrongPill: document.getElementById("wrong-pill"),
+      modePill: document.getElementById("mode-pill"),
+      categoryBadge: document.getElementById("category-badge"),
+      questionBadge: document.getElementById("question-badge"),
+      questionText: document.getElementById("question-text"),
+      options: document.getElementById("options"),
+      explanation: document.getElementById("explanation"),
+      nextBtn: document.getElementById("next-btn"),
+      scoreText: document.getElementById("score-text"),
+      resultSummary: document.getElementById("result-summary"),
+      resultCorrect: document.getElementById("result-correct"),
+      resultWrong: document.getElementById("result-wrong"),
+      resultTotal: document.getElementById("result-total"),
+      categoryBreakdown: document.getElementById("category-breakdown"),
+      reviewLinks: document.getElementById("review-links")
+    };
+
+    const poolNote = document.getElementById("pool-note");
+    const startButton = document.getElementById("start-btn");
+
+    const state = {
+      mode: "study",
+      count: 20,
+      questions: [],
+      currentIndex: 0,
+      correct: 0,
+      wrong: 0,
+      answered: false,
+      results: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && typeof raw === "object") {
+          return {
+            bestScore: typeof raw.bestScore === "number" ? raw.bestScore : null,
+            lastScore: typeof raw.lastScore === "number" ? raw.lastScore : null,
+            missedIds: Array.isArray(raw.missedIds) ? raw.missedIds : []
+          };
+        }
+      } catch {
+        showToast("Saved progress was corrupted and has been reset.");
+      }
+      return { bestScore: null, lastScore: null, missedIds: [] };
+    }
+
+    function saveProgress(progress) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+      catch { showToast("Progress couldnt be saved. Check browser storage."); }
+    }
+
+    function showScreen(name) {
+      [el.start, el.quiz, el.results].forEach((node) => node.classList.remove("active"));
+      el[name].classList.add("active");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function updateSavedStats() {
+      const progress = loadProgress();
+      el.savedStats.textContent = "";
+      if (progress.bestScore !== null) {
+        const span = document.createElement("span");
+        span.className = "stat-pill";
+        span.textContent = `Best: ${progress.bestScore}%`;
+        el.savedStats.appendChild(span);
+      }
+      if (progress.lastScore !== null) {
+        const span = document.createElement("span");
+        span.className = "stat-pill";
+        span.textContent = `Last: ${progress.lastScore}%`;
+        el.savedStats.appendChild(span);
+      }
+      if (progress.bestScore === null && progress.lastScore === null) {
+        const span = document.createElement("span");
+        span.className = "stat-pill";
+        span.textContent = "No saved progress yet";
+        el.savedStats.appendChild(span);
+      }
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildSession() {
+      let pool = [...QUESTIONS];
+      if (!pool.length) {
+        showToast("No questions available.");
+        return false;
+      }
+      pool = shuffle(pool);
+      state.questions = state.count === 0 ? pool : pool.slice(0, state.count);
+      state.currentIndex = 0;
+      state.correct = 0;
+      state.wrong = 0;
+      state.answered = false;
+      state.results = [];
+      return true;
+    }
+
+    function updatePoolPreview() {
+      const pool = [...QUESTIONS];
+      const requestedCount = Number(document.getElementById("question-count").value) || 0;
+      const actualCount = requestedCount === 0 ? pool.length : Math.min(requestedCount, pool.length);
+
+      startButton.textContent = pool.length ? `Start Acronym Session (${actualCount} questions)` : "No questions available";
+      startButton.disabled = !pool.length;
+
+      poolNote.textContent = pool.length
+        ? `Pool has ${pool.length} acronym questions across ${Object.keys(cats).length} categories. Session starts with ${actualCount} question${actualCount === 1 ? "" : "s"}.`
+        : "No questions available.";
+    }
+
+    function renderQuestion() {
+      const question = state.questions[state.currentIndex];
+      if (!question) {
+        showToast("Error: question not found.");
+        showScreen("start");
+        return;
+      }
+      const total = state.questions.length;
+      const percent = (state.currentIndex / total) * 100;
+
+      el.progressBar.style.width = `${percent}%`;
+      el.quizTitle.textContent = "Acronym Drill";
+      el.quizSubtitle.textContent = `Question ${state.currentIndex + 1} of ${total}`;
+      el.correctPill.textContent = `Correct: ${state.correct}`;
+      el.wrongPill.textContent = `Wrong: ${state.wrong}`;
+      el.modePill.textContent = `Mode: ${state.mode === "study" ? "Study" : "Exam"}`;
+      el.categoryBadge.textContent = question.category;
+      el.questionBadge.textContent = `Q${state.currentIndex + 1}`;
+      el.questionText.textContent = question.question;
+      el.options.innerHTML = "";
+      el.explanation.classList.remove("visible");
+      el.explanation.textContent = "";
+      el.nextBtn.classList.add("hidden");
+      state.answered = false;
+
+      const letters = ["A", "B", "C", "D"];
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option-btn";
+        button.innerHTML = `<span class="option-key">${letters[index]}</span><span>${option}</span>`;
+        button.addEventListener("click", () => answerQuestion(index));
+        el.options.appendChild(button);
+      });
+    }
+
+    function answerQuestion(choice) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const question = state.questions[state.currentIndex];
+      const buttons = [...document.querySelectorAll(".option-btn")];
+      const isCorrect = choice === question.answer;
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.answer) button.classList.add("correct");
+        if (index === choice && index !== question.answer) button.classList.add("wrong");
+      });
+
+      if (isCorrect) state.correct += 1;
+      else state.wrong += 1;
+
+      state.results.push({
+        id: question.id,
+        category: question.category,
+        correct: isCorrect
+      });
+
+      el.correctPill.textContent = `Correct: ${state.correct}`;
+      el.wrongPill.textContent = `Wrong: ${state.wrong}`;
+
+      if (state.mode === "study") {
+        el.explanation.textContent = question.explanation;
+        el.explanation.classList.add("visible");
+      }
+
+      el.nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      state.currentIndex += 1;
+      if (state.currentIndex >= state.questions.length) {
+        showResults();
+        return;
+      }
+      renderQuestion();
+    }
+
+    function getCategoryStats() {
+      const stats = {};
+      state.results.forEach((result) => {
+        if (!stats[result.category]) stats[result.category] = { total: 0, correct: 0 };
+        stats[result.category].total += 1;
+        if (result.correct) stats[result.category].correct += 1;
+      });
+      return stats;
+    }
+
+    function updateProgressAfterSession(score) {
+      const progress = loadProgress();
+      progress.bestScore = progress.bestScore === null ? score : Math.max(progress.bestScore, score);
+      progress.lastScore = score;
+      saveProgress(progress);
+      updateSavedStats();
+    }
+
+    function showResults() {
+      const total = state.questions.length;
+      const score = Math.round((state.correct / total) * 100);
+      const categoryStats = getCategoryStats();
+
+      updateProgressAfterSession(score);
+
+      el.scoreText.textContent = `${score}%`;
+      el.scoreText.style.color = score >= 85 ? "var(--good)" : score >= 70 ? "var(--warn)" : "var(--bad)";
+      el.resultSummary.textContent = score >= 85
+        ? "Strong acronym knowledge. Keep drilling to make recall automatic."
+        : score >= 70
+          ? "Good base. Review categories below, then retry for mastery."
+          : "Needs more review. Study the explanations, then retry in Study Mode.";
+
+      el.resultCorrect.textContent = `Correct: ${state.correct}`;
+      el.resultWrong.textContent = `Wrong: ${state.wrong}`;
+      el.resultTotal.textContent = `Total: ${total}`;
+
+      el.categoryBreakdown.innerHTML = "";
+      Object.entries(categoryStats).forEach(([category, value]) => {
+        const percent = Math.round((value.correct / value.total) * 100);
+        const div = document.createElement("div");
+        div.className = "domain-box";
+        div.innerHTML = `<strong>${category}</strong><span class="muted">${value.correct}/${value.total} (${percent}%)</span>`;
+        el.categoryBreakdown.appendChild(div);
+      });
+
+      el.reviewLinks.innerHTML = "<p class='muted'>Review linked from study notes.</p>";
+      showScreen("results");
+    }
+
+    function startSession() {
+      state.count = Number(document.getElementById("question-count").value);
+      if (!buildSession()) return;
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    document.getElementById("start-btn").addEventListener("click", startSession);
+    document.getElementById("next-btn").addEventListener("click", nextQuestion);
+    document.getElementById("quit-btn").addEventListener("click", () => showScreen("start"));
+    document.getElementById("menu-btn").addEventListener("click", () => showScreen("start"));
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      state.count = Number(document.getElementById("question-count").value);
+      if (!buildSession()) return;
+      showScreen("quiz");
+      renderQuestion();
+    });
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+      updateSavedStats();
+      showToast("Saved progress cleared.");
+    });
+    document.getElementById("question-count").addEventListener("change", updatePoolPreview);
+
+    document.querySelectorAll("#mode-buttons button").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.mode = button.dataset.mode;
+        document.querySelectorAll("#mode-buttons button").forEach((b) => b.classList.remove("active"));
+        button.classList.add("active");
+        updatePoolPreview();
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!el.quiz.classList.contains("active")) return;
+      if (event.target.tagName === "INPUT" || event.target.tagName === "SELECT" || event.target.tagName === "TEXTAREA") return;
+
+      const key = event.key.toUpperCase();
+      const keyMap = { A: 0, B: 1, C: 2, D: 3 };
+      if (key in keyMap && !state.answered) {
+        event.preventDefault();
+        answerQuestion(keyMap[key]);
+      }
+
+      if ((event.key === "Enter" || event.key === " ") && state.answered) {
+        event.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    updateSavedStats();
+    updatePoolPreview();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none';">
+  <title>CompTIA A+ Core 1 (220-1201) Quiz</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121931;
+      --panel-2: #1a2342;
+      --border: #2c3868;
+      --text: #ecf1ff;
+      --muted: #9fb0dd;
+      --accent: #7c9cff;
+      --accent-2: #57d4c6;
+      --good: #35d07f;
+      --bad: #ff6b7d;
+      --warn: #ffca5f;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124, 156, 255, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(87, 212, 198, 0.14), transparent 24%),
+        linear-gradient(180deg, #09101d 0%, #0d1428 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .app {
+      width: min(980px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero,
+    .card,
+    .result-card,
+    .question-card {
+      background: rgba(18, 25, 49, 0.94);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .gradient {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtext {
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 70ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      padding: 18px;
+    }
+
+    .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .segmented,
+    .chips,
+    .actions,
+    .stats-row,
+    .review-links,
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .segmented button,
+    .chip,
+    .btn,
+    .option-btn,
+    select {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .segmented button,
+    .chip,
+    .btn {
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .segmented button,
+    .chip {
+      padding: 10px 14px;
+    }
+
+    .segmented button.active,
+    .chip.active,
+    .btn-primary {
+      border-color: rgba(124, 156, 255, 0.7);
+      background: linear-gradient(135deg, rgba(124, 156, 255, 0.18), rgba(87, 212, 198, 0.16));
+      color: #ffffff;
+    }
+
+    .segmented button:hover,
+    .chip:hover,
+    .btn:hover,
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(124, 156, 255, 0.7);
+    }
+
+    select {
+      padding: 10px 14px;
+      width: 100%;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      font-weight: 700;
+      background: var(--panel-2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+    }
+
+    .hero-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .stats-row {
+      margin-top: 18px;
+    }
+
+    .stat-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .quiz-top {
+      margin-bottom: 14px;
+    }
+
+    .progress-shell {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .question-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .question-text {
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .option-btn.correct {
+      border-color: rgba(53, 208, 127, 0.5);
+      background: rgba(53, 208, 127, 0.12);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--good);
+      color: #08110d;
+    }
+
+    .option-btn.wrong {
+      border-color: rgba(255, 107, 125, 0.5);
+      background: rgba(255, 107, 125, 0.12);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--bad);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(87, 212, 198, 0.09);
+      border: 1px solid rgba(87, 212, 198, 0.22);
+      color: #d7fff9;
+      line-height: 1.6;
+    }
+
+    .explanation.visible {
+      display: block;
+    }
+
+    .result-card {
+      padding: 24px;
+      margin-top: 14px;
+    }
+
+    .score {
+      font-size: clamp(2.2rem, 6vw, 4.6rem);
+      line-height: 1;
+      margin: 6px 0 10px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .domain-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .domain-box strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .review-links a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(124, 156, 255, 0.25);
+      background: rgba(124, 156, 255, 0.1);
+    }
+
+    .review-links a:hover {
+      border-color: rgba(124, 156, 255, 0.55);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      z-index: 1000;
+      transition: opacity 0.3s ease;
+    }
+    .toast.hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 14px;
+      }
+
+      .hero,
+      .card,
+      .result-card,
+      .question-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
+    <section id="start-screen" class="screen active">
+      <div class="hero">
+        <div class="label">Interactive Study Game</div>
+        <h1><span class="gradient">CompTIA A+ Core 1 (220-1201)</span><br />Quiz Trainer</h1>
+        <p class="subtext">
+          Built for Part 1 study. Use Study Mode when learning. Use Exam Mode when you want less help and cleaner score checks.
+        </p>
+        <div class="stats-row" id="saved-stats"></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="label">Mode</div>
+          <div class="segmented" id="mode-buttons">
+            <button class="active" data-mode="study">Study Mode</button>
+            <button data-mode="exam">Exam Mode</button>
+          </div>
+          <p class="hero-note">Study Mode shows explanations right away. Exam Mode waits until the end and helps mimic test pressure.</p>
+        </div>
+
+        <div class="card">
+          <div class="label">Question Set</div>
+          <div class="chips" id="set-buttons">
+            <button class="chip active" data-set="all">All Core 1</button>
+            <button class="chip" data-set="missed">Missed Last Time</button>
+            <button class="chip" data-set="weak">Weak Domains</button>
+          </div>
+          <p class="hero-note">Replay misses for correction. Weak Domains uses your saved performance history and marks any domain below 70% as weak.</p>
+        </div>
+
+        <div class="card">
+          <div class="label">Domain</div>
+          <div class="chips" id="domain-buttons">
+            <button class="chip active" data-domain="all">All</button>
+            <button class="chip" data-domain="Mobile Devices">Mobile</button>
+            <button class="chip" data-domain="Networking">Networking</button>
+            <button class="chip" data-domain="Hardware">Hardware</button>
+            <button class="chip" data-domain="Virtualization & Cloud">Virtualization</button>
+            <button class="chip" data-domain="Troubleshooting">Troubleshooting</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="label">Session Size</div>
+          <select id="question-count">
+            <option value="10">10 questions</option>
+            <option value="20" selected>20 questions</option>
+            <option value="30">30 questions</option>
+            <option value="50">50 questions</option>
+            <option value="0">All available</option>
+          </select>
+          <p class="hero-note" id="pool-note">Tip: use 10 questions for focused drills and 20 or All for deeper review.</p>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top: 18px;">
+        <button class="btn btn-primary" id="start-btn">Start Core 1 Session</button>
+        <button class="btn btn-secondary" id="reset-progress-btn">Reset Saved Progress</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-top">
+        <div class="label">Live Session</div>
+        <h2 id="quiz-title">Core 1 Quiz</h2>
+        <p class="muted" id="quiz-subtitle">Question 1</p>
+        <div class="progress-shell">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill" id="correct-pill">Correct: 0</div>
+          <div class="stat-pill" id="wrong-pill">Wrong: 0</div>
+          <div class="stat-pill" id="mode-pill">Mode: Study</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-meta">
+          <span class="badge" id="domain-badge">Domain</span>
+          <span class="badge" id="question-badge">Question 1</span>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options"></div>
+        <div class="explanation" id="explanation"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary hidden" id="next-btn">Next Question</button>
+        <button class="btn btn-secondary" id="quit-btn">Back To Menu</button>
+      </div>
+      <p class="hero-note">Keyboard: A, B, C, D to answer. Enter or Space for next question after answering.</p>
+    </section>
+
+    <section id="results-screen" class="screen">
+      <div class="hero">
+        <div class="label">Results</div>
+        <h2 id="result-title">Session Complete</h2>
+        <div class="score" id="score-text">0%</div>
+        <p class="subtext" id="result-summary"></p>
+      </div>
+
+      <div class="result-card">
+        <div class="stats-row">
+          <div class="stat-pill" id="result-correct">Correct: 0</div>
+          <div class="stat-pill" id="result-wrong">Wrong: 0</div>
+          <div class="stat-pill" id="result-total">Total: 0</div>
+        </div>
+
+        <h3 style="margin-top: 20px; margin-bottom: 12px;">By Domain</h3>
+        <div class="domain-grid" id="domain-breakdown"></div>
+
+        <h3 style="margin-bottom: 12px;">Review Next</h3>
+        <div class="review-links" id="review-links"></div>
+
+        <div class="result-actions" style="margin-top: 20px;">
+          <button class="btn btn-primary" id="retry-all-btn">Retry Same Set</button>
+          <button class="btn btn-secondary" id="retry-missed-btn">Retry Missed Questions</button>
+          <button class="btn btn-secondary" id="retry-weak-btn">Practice Weak Domains</button>
+          <button class="btn btn-secondary" id="menu-btn">Back To Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "compTIA-core1-quiz-progress-v2";
+
+    const REVIEW_MAP = {
+      "Mobile Devices": [
+        { label: "Laptop Hardware", href: "../../Hardware/Laptop%20Hardware.md" },
+        { label: "Mobile Devices", href: "../../Hardware/Mobile%20Devices.md" },
+        { label: "Display Types", href: "../../Hardware/Display%20Types.md" },
+        { label: "Mobile Device Accessories", href: "../../Hardware/Mobile%20Device%20Accessories.md" }
+      ],
+      "Networking": [
+        { label: "Common Ports", href: "../../Networking/Common%20Ports.md" },
+        { label: "Network Devices", href: "../../Networking/Network%20Devices.md" },
+        { label: "Network Cables", href: "../../Networking/Network%20Cables.md" },
+        { label: "Wireless Network Standards", href: "../../Networking/Wireless%20Network%20Standards.md" },
+        { label: "DNS Configuration", href: "../../Networking/DNS%20Configuration.md" },
+        { label: "SOHO Router Configuration", href: "../../SOHO%20Router%20Configuration.md" },
+        { label: "Cable Testing Tools", href: "../../Cable%20Testing%20Tools.md" }
+      ],
+      "Hardware": [
+        { label: "Storage Devices", href: "../../Hardware/Storage%20Devices.md" },
+        { label: "Overview of Memory", href: "../../Hardware/Overview%20of%20Memory.md" },
+        { label: "BIOS", href: "../../BIOS.md" },
+        { label: "RAID", href: "../../Hardware/RAID%20-%20Redundant%20Array%20of%20Independent%20Disk.md" },
+        { label: "POST and Boot Errors", href: "../../POST%20and%20Boot%20Errors.md" },
+        { label: "Motherboard Form Factors", href: "../../Hardware/Motherboard%20Form%20Factors.md" },
+        { label: "Video Cables", href: "../../Hardware/Video%20Cables.md" }
+      ],
+      "Virtualization & Cloud": [
+        { label: "Comptia Study Guide v2", href: "../../CompTIA/Comptia%20Study%20Guide%20v2.md" },
+        { label: "Cloud Computing", href: "../../Cloud%20Computing.md" },
+        { label: "Virtualization", href: "../../Virtualization.md" }
+      ],
+      "Troubleshooting": [
+        { label: "Network Tools", href: "../../Networking/Network%20Tools.md" },
+        { label: "Troubleshooting Methodology", href: "../../CompTIA%20A%2B%20Troubleshooting%20Methodology.md" },
+        { label: "ESD and Safety Procedures", href: "../../ESD%20and%20Safety%20Procedures.md" },
+        { label: "POST and Boot Errors", href: "../../POST%20and%20Boot%20Errors.md" }
+      ]
+    };
+
+    const QUESTIONS = [
+      {
+        domain: "Mobile Devices",
+        question: "A laptop display does not need a backlight because the organic material in the panel produces its own light. Which display technology is this?",
+        options: ["LCD", "IPS", "OLED", "CCFL"],
+        answer: 2,
+        explanation: "OLED produces its own light. LCD and IPS panels need a backlight. CCFL is an older backlight type, not the display technology itself."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A corporate user needs a device that adds network, video, charging, and other ports through a laptop-specific connection. What should be used?",
+        options: ["USB hub", "Docking station", "KVM switch", "Loopback plug"],
+        answer: 1,
+        explanation: "A docking station adds broad functionality and often uses a laptop-specific connector or supported docking interface."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Bluetooth headphones are not visible to a phone during setup. What step was most likely missed?",
+        options: ["Turning on airplane mode", "Putting the headphones into pairing mode", "Installing a GPU driver", "Enabling tethering"],
+        answer: 1,
+        explanation: "Bluetooth accessories must be placed into pairing or discovery mode before the phone can detect them."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A laptop screen is very dim, but a faint image is visible with a flashlight. Which component is the likely problem?",
+        options: ["Backlight or inverter", "Keyboard cable", "Trackpad", "SSD"],
+        answer: 0,
+        explanation: "A visible faint image means the display is generating a picture, but the lighting system is failing."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A laptop keyboard is bulging upward and the touchpad behaves strangely. What is the most likely cause?",
+        options: ["Overheating CPU", "Swollen battery", "Loose Wi-Fi card", "Bad webcam cable"],
+        answer: 1,
+        explanation: "A swollen battery can physically push into the keyboard and touchpad area. This is a safety issue."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which panel type is known for strong color accuracy and wide viewing angles in laptops?",
+        options: ["TN", "IPS", "CCFL", "CRT"],
+        answer: 1,
+        explanation: "IPS is known for better color and viewing angles than TN panels."
+      },
+      {
+        domain: "Networking",
+        question: "Which port is used for secure web traffic?",
+        options: ["80", "25", "3389", "443"],
+        answer: 3,
+        explanation: "HTTPS uses port 443. Port 80 is HTTP."
+      },
+      {
+        domain: "Networking",
+        question: "Which protocol is connectionless and favored for streaming or VoIP when speed matters more than guaranteed delivery?",
+        options: ["TCP", "UDP", "SSH", "TLS"],
+        answer: 1,
+        explanation: "UDP is connectionless and avoids the overhead of acknowledgments and retransmission tracking."
+      },
+      {
+        domain: "Networking",
+        question: "A Windows PC shows 169.254.20.8 and cannot reach the internet. What does this usually mean?",
+        options: ["The DNS server is down", "The DHCP server could not be reached", "The system has a good static IP", "The browser cache is full"],
+        answer: 1,
+        explanation: "169.254.x.x is APIPA. The system self-assigned an address because DHCP did not respond."
+      },
+      {
+        domain: "Networking",
+        question: "Which device forwards frames using MAC addresses and reduces collisions on a LAN?",
+        options: ["Hub", "Switch", "Repeater", "Patch panel"],
+        answer: 1,
+        explanation: "A switch learns MAC addresses and forwards traffic more intelligently than a hub."
+      },
+      {
+        domain: "Networking",
+        question: "Which DNS record tells other mail servers where to deliver email for a domain?",
+        options: ["MX", "A", "PTR", "TXT"],
+        answer: 0,
+        explanation: "MX records identify the mail servers for the domain."
+      },
+      {
+        domain: "Networking",
+        question: "Which tool is used to terminate twisted-pair wires into a patch panel or keystone jack?",
+        options: ["Crimper", "Punchdown tool", "Tone generator", "Multimeter"],
+        answer: 1,
+        explanation: "Punchdown tools seat wires into IDC terminals on jacks and patch panels."
+      },
+      {
+        domain: "Networking",
+        question: "Which private IPv4 range provides the largest number of addresses?",
+        options: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"],
+        answer: 0,
+        explanation: "10.0.0.0/8 is the largest RFC 1918 private range."
+      },
+      {
+        domain: "Networking",
+        question: "A small office router should automatically assign IP addresses to client devices. Which service should be enabled?",
+        options: ["NAT", "DNS", "DHCP", "SMB"],
+        answer: 2,
+        explanation: "DHCP automatically provides IP configuration to clients."
+      },
+      {
+        domain: "Networking",
+        question: "What is the standard maximum distance for a horizontal twisted-pair Ethernet run, including patch cables?",
+        options: ["55 meters", "90 meters", "100 meters", "150 meters"],
+        answer: 2,
+        explanation: "Ethernet over twisted pair is standardized at 100 meters total."
+      },
+      {
+        domain: "Networking",
+        question: "Which standard adds VLAN tags to Ethernet frames on trunk ports?",
+        options: ["802.11ax", "802.1Q", "802.3af", "802.1X"],
+        answer: 1,
+        explanation: "802.1Q is the standard for VLAN tagging on trunk links."
+      },
+      {
+        domain: "Networking",
+        question: "Which cable jacket rating is required in air-handling plenum spaces?",
+        options: ["CM", "CMR", "CMP", "PVC"],
+        answer: 2,
+        explanation: "CMP is plenum-rated cable and is designed for those air-handling spaces."
+      },
+      {
+        domain: "Networking",
+        question: "Which wireless standard is widely associated with Wi-Fi 6?",
+        options: ["802.11g", "802.11n", "802.11ac", "802.11ax"],
+        answer: 3,
+        explanation: "Wi-Fi 6 maps to 802.11ax."
+      },
+      {
+        domain: "Networking",
+        question: "Which internet connection type uses telephone copper and often has faster download than upload speeds?",
+        options: ["Fiber", "DSL", "Satellite", "DOCSIS only"],
+        answer: 1,
+        explanation: "DSL uses phone copper lines and often provides asymmetric speeds."
+      },
+      {
+        domain: "Hardware",
+        question: "Which memory module form factor is commonly used in laptops?",
+        options: ["DIMM", "SO-DIMM", "ECC", "VRAM"],
+        answer: 1,
+        explanation: "SO-DIMM is the smaller memory form factor used in laptops."
+      },
+      {
+        domain: "Hardware",
+        question: "Which storage interface usually gives the highest performance in a modern desktop or laptop?",
+        options: ["SATA SSD", "NVMe M.2", "5400 RPM HDD", "Blu-ray"],
+        answer: 1,
+        explanation: "NVMe over PCIe is significantly faster than SATA-based storage."
+      },
+      {
+        domain: "Hardware",
+        question: "Which RAID level uses striping with parity and can survive one drive failure with a minimum of three disks?",
+        options: ["RAID 0", "RAID 1", "RAID 5", "RAID 10"],
+        answer: 2,
+        explanation: "RAID 5 combines striping with distributed parity and needs at least three drives."
+      },
+      {
+        domain: "Hardware",
+        question: "Which motherboard form factor is smaller than Micro-ATX and often used for compact builds?",
+        options: ["ATX", "Mini-ITX", "E-ATX", "BTX"],
+        answer: 1,
+        explanation: "Mini-ITX is a common compact consumer motherboard form factor."
+      },
+      {
+        domain: "Hardware",
+        question: "Which video connector is a common choice for high-refresh-rate gaming monitors?",
+        options: ["Composite", "VGA", "DisplayPort", "PS/2"],
+        answer: 2,
+        explanation: "DisplayPort is commonly used for higher bandwidth display needs such as high refresh rates."
+      },
+      {
+        domain: "Hardware",
+        question: "A laser printer's toner smears after printing. Which component is the most likely cause?",
+        options: ["Fuser", "Pickup roller", "Paper tray", "Scanner bed"],
+        answer: 0,
+        explanation: "The fuser uses heat and pressure to bond toner to paper. If it fails, toner can smear."
+      },
+      {
+        domain: "Hardware",
+        question: "A computer powers on, but POST beeps continue and no image appears. What is a likely cause?",
+        options: ["RAM not seated", "Browser malware", "Bad speakers", "Wrong wallpaper"],
+        answer: 0,
+        explanation: "POST beep patterns often point to hardware problems such as memory not being seated correctly."
+      },
+      {
+        domain: "Hardware",
+        question: "A hard drive makes a repeated clicking sound and files are becoming inaccessible. What does this suggest?",
+        options: ["Healthy operation", "Mechanical HDD failure", "Normal defragmentation", "Loose monitor cable"],
+        answer: 1,
+        explanation: "Repeated clicking from an HDD strongly suggests mechanical failure. Back up data immediately."
+      },
+      {
+        domain: "Hardware",
+        question: "Which firmware environment replaced legacy BIOS on modern systems and supports features like Secure Boot?",
+        options: ["UEFI", "DHCP", "SMB", "PXE"],
+        answer: 0,
+        explanation: "UEFI replaced legacy BIOS on modern hardware and supports newer boot and security features."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which hypervisor type runs directly on hardware without needing a host operating system?",
+        options: ["Type 1", "Type 2", "Container", "Remote shell"],
+        answer: 0,
+        explanation: "Type 1 hypervisors run on bare metal. Type 2 hypervisors run inside a host OS."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A company uses Gmail and Google Drive without managing servers or application code. Which cloud model is this?",
+        options: ["IaaS", "PaaS", "SaaS", "Colocation"],
+        answer: 2,
+        explanation: "SaaS means the provider delivers the finished software service."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud concept means resources can scale up or down quickly based on demand?",
+        options: ["Rapid elasticity", "Load paper", "Loopback", "Nearline storage"],
+        answer: 0,
+        explanation: "Rapid elasticity describes quick scaling of resources as demand changes."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A VM performs badly because the host machine is running out of memory. Which host resource is most likely the bottleneck?",
+        options: ["RAM", "Monitor refresh rate", "Mouse polling", "USB cable length"],
+        answer: 0,
+        explanation: "Virtual machines are memory-hungry. Over-allocating RAM to guests can starve the host."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "In the CompTIA troubleshooting process, what comes immediately after establishing a theory of probable cause?",
+        options: ["Document findings", "Replace hardware", "Test the theory", "Close the ticket"],
+        answer: 2,
+        explanation: "The next step is to test the theory to determine the actual cause before implementing a fix."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A PC shows an APIPA address. What is the best first troubleshooting direction?",
+        options: ["Check DHCP reachability and local network connection", "Replace the motherboard", "Reinstall Office", "Change the wallpaper"],
+        answer: 0,
+        explanation: "APIPA points first toward DHCP failure or local connectivity issues, so start there."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Ghost images on laser printer pages usually point toward which area?",
+        options: ["Paper tray color", "Drum or cleaning system", "Laptop hinge", "DNS cache"],
+        answer: 1,
+        explanation: "Ghosting often points to the drum or related toner removal and image transfer components."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Which tool is best for testing basic network reachability to another host?",
+        options: ["ping", "format", "chmod", "gpupdate"],
+        answer: 0,
+        explanation: "ping is the standard first test for basic reachability."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Which CompTIA troubleshooting step happens last?",
+        options: ["Identify the problem", "Document findings", "Test the theory", "Establish a theory"],
+        answer: 1,
+        explanation: "Document findings, actions, and outcomes comes last in the CompTIA process."
+      }
+,      // === MOBILE DEVICES (6 more) ===
+      {
+        domain: "Mobile Devices",
+        question: "A laptop Wi-Fi signal is extremely weak after the technician replaced the wireless card. What was most likely forgotten?",
+        options: ["Updating the BIOS", "Reconnecting the antenna wires", "Installing a Bluetooth driver", "Enabling the card in Device Manager"],
+        answer: 1,
+        explanation: "Laptop Wi-Fi cards require antenna wires that route through the display hinge. If disconnected, signal drops to near zero."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A user's laptop battery is swollen, pushing the trackpad upward. What is the correct immediate action?",
+        options: ["Discharge the battery completely", "Power off and stop using the device", "Puncture the battery to release gas", "Place the laptop in a freezer"],
+        answer: 1,
+        explanation: "A swollen lithium-ion battery is a fire hazard. Power off immediately and do not use. Do not puncture or compress."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which type of SIM card is soldered to the motherboard and cannot be physically removed?",
+        options: ["Mini SIM", "Micro SIM", "Nano SIM", "eSIM"],
+        answer: 3,
+        explanation: "eSIM (embedded SIM) is built into the motherboard. It can be reprogrammed but not physically removed."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A user wants to use their smartphone as a wired internet connection for their laptop. Which method are they using?",
+        options: ["Hotspot", "Tethering", "Bluetooth pairing", "NFC"],
+        answer: 1,
+        explanation: "Tethering shares cellular data with a single device via USB, Bluetooth, or Wi-Fi. Hotspot specifically means Wi-Fi sharing."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which laptop component converts physical touch into digital coordinate data for the OS?",
+        options: ["Inverter", "Backlight", "Digitizer", "CCFL"],
+        answer: 2,
+        explanation: "A digitizer converts touch or stylus input into coordinates the OS can process. It is a separate layer from the display panel."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which authentication requires both OS support and compatible hardware like an IR camera?",
+        options: ["NFC", "Bluetooth pairing", "Biometrics", "GPS"],
+        answer: 2,
+        explanation: "Biometric auth (e.g., Windows Hello facial recognition, fingerprint reader) requires both OS support and compatible hardware."
+      },
+      // === NETWORKING (14 more) ===
+      {
+        domain: "Networking",
+        question: "A technician needs a printer to always receive the same IP from the SOHO router. Which feature should be configured?",
+        options: ["Port forwarding", "DHCP reservation", "MAC filtering", "DMZ"],
+        answer: 1,
+        explanation: "A DHCP reservation binds a MAC address to a specific IP, ensuring the device always receives the same address."
+      },
+      {
+        domain: "Networking",
+        question: "External users need to access an internal web server on port 443. Which router feature should be configured?",
+        options: ["DHCP scope", "Port forwarding", "Guest network", "Bridge mode"],
+        answer: 1,
+        explanation: "Port forwarding maps an external port to an internal IP:port so external traffic reaches the internal server."
+      },
+      {
+        domain: "Networking",
+        question: "Which tool attaches an RJ45 connector to the end of a twisted-pair Ethernet cable?",
+        options: ["Punchdown tool", "Crimper", "Tone generator", "Cable tester"],
+        answer: 1,
+        explanation: "A crimper attaches RJ45 connectors. A punchdown tool is for patch panels and keystone jacks."
+      },
+      {
+        domain: "Networking",
+        question: "Cable is run through air return (plenum) space above a drop ceiling. Which jacket rating is required?",
+        options: ["CM", "CMR", "CMP", "PVC"],
+        answer: 2,
+        explanation: "CMP (plenum-rated) cable is required in air-handling spaces due to low smoke and flame spread properties."
+      },
+      {
+        domain: "Networking",
+        question: "An ISP modem/router connects to a second router, causing VPN and gaming issues. What is the problem?",
+        options: ["Incorrect DNS", "Double NAT", "MAC filtering conflict", "SSID mismatch"],
+        answer: 1,
+        explanation: "Double NAT occurs with two routers in series. Fix: set ISP device to bridge mode or configure second router in AP mode."
+      },
+      {
+        domain: "Networking",
+        question: "Which device forwards by MAC addresses and can be configured to support VLANs?",
+        options: ["Router", "Hub", "Managed switch", "Firewall"],
+        answer: 2,
+        explanation: "Managed switches forward at Layer 2 by MAC address and support VLANs. Unmanaged switches are plug-and-play only."
+      },
+      {
+        domain: "Networking",
+        question: "Which DNS record prevents email spoofing by listing authorized sending mail servers?",
+        options: ["MX", "CNAME", "TXT (SPF)", "AAAA"],
+        answer: 2,
+        explanation: "SPF (Sender Policy Framework) records are TXT records listing IPs authorized to send email for a domain."
+      },
+      {
+        domain: "Networking",
+        question: "Which port does SMB use for direct file sharing without NetBIOS?",
+        options: ["139", "443", "445", "3389"],
+        answer: 2,
+        explanation: "SMB uses TCP/445 directly. Older systems used NetBIOS over TCP/139."
+      },
+      {
+        domain: "Networking",
+        question: "A VoIP phone and desktop share a wall port but must be on separate logical networks. Which feature?",
+        options: ["PoE", "VLAN", "QoS", "Port mirroring"],
+        answer: 1,
+        explanation: "VLANs separate traffic on the same physical switch into different logical networks."
+      },
+      {
+        domain: "Networking",
+        question: "An AP needs power over the Ethernet cable. Which IEEE standard must the switch support?",
+        options: ["802.11ax", "802.3af", "802.1Q", "802.1X"],
+        answer: 1,
+        explanation: "802.3af (PoE) delivers up to 15.4W per port. 802.3at (PoE+) delivers 25.5W."
+      },
+      {
+        domain: "Networking",
+        question: "Which frequency band offers faster speeds but shorter range and poorer wall penetration?",
+        options: ["900 MHz", "2.4 GHz", "5 GHz", "6 GHz"],
+        answer: 2,
+        explanation: "5 GHz is faster but shorter range than 2.4 GHz. 6 GHz (Wi-Fi 6E) is faster still but shortest range."
+      },
+      {
+        domain: "Networking",
+        question: "Which tool identifies which of 50 cables in a bundle goes where?",
+        options: ["Crimper", "Cable tester", "Tone generator and probe", "Multimeter"],
+        answer: 2,
+        explanation: "A tone generator sends a signal; the inductive probe detects it at the far end without touching the wire."
+      },
+      {
+        domain: "Networking",
+        question: "Which connection type has highest latency due to space travel?",
+        options: ["Fiber", "Cable", "DSL", "Geosynchronous satellite"],
+        answer: 3,
+        explanation: "Geosynchronous satellite has 500-800ms latency. Signal travels ~22,000 miles to satellite and back."
+      },
+      {
+        domain: "Networking",
+        question: "What is the primary security benefit of a guest Wi-Fi network?",
+        options: ["Faster internet", "Guests cannot access internal LAN", "WPA3 required", "Unlimited bandwidth"],
+        answer: 1,
+        explanation: "A guest network isolates visitors from internal LAN resources like printers and file servers."
+      },
+      // === HARDWARE (14 more) ===
+      {
+        domain: "Hardware",
+        question: "Fans spin but continuous long beep and no video. Most likely cause?",
+        options: ["HDD failure", "RAM not detected/seated", "GPU driver", "PSU failure"],
+        answer: 1,
+        explanation: "Continuous long beeps during POST = RAM detection failure. Reseat modules or try one stick at a time."
+      },
+      {
+        domain: "Hardware",
+        question: "System clock resets to past date every time PC is unplugged. Which component?",
+        options: ["PSU", "CMOS battery (CR2032)", "CPU", "Motherboard"],
+        answer: 1,
+        explanation: "The CMOS battery maintains the real-time clock. A failing CR2032 causes clock resets and checksum errors."
+      },
+      {
+        domain: "Hardware",
+        question: "HDD makes clicking sound, files inaccessible. What does this indicate?",
+        options: ["Normal operation", "Mechanical HDD failure", "Fragmented filesystem", "Malware"],
+        answer: 1,
+        explanation: "HDD clicking = mechanical failure (read/write head or platter). Back up immediately if still accessible."
+      },
+      {
+        domain: "Hardware",
+        question: "System reports SMART status bad on boot. What should the tech do first?",
+        options: ["Ignore, it is common", "Replace the CPU", "Back up data, replace drive", "Update BIOS"],
+        answer: 2,
+        explanation: "SMART predicts imminent drive failure. Backup is priority, then drive replacement."
+      },
+      {
+        domain: "Hardware",
+        question: "Estimated system draw is 600W. Which PSU rating provides safe headroom?",
+        options: ["450W", "550W", "750W", "1000W"],
+        answer: 2,
+        explanation: "750W provides ~25% headroom. A PSU should never run at 100% of rated capacity for efficiency and spike tolerance."
+      },
+      {
+        domain: "Hardware",
+        question: "What substance fills microscopic gaps between CPU and cooler for heat transfer?",
+        options: ["Isopropyl alcohol", "Thermal paste", "Dielectric grease", "Liquid metal"],
+        answer: 1,
+        explanation: "Thermal paste fills microscopic air gaps, improving heat conduction from CPU to cooler."
+      },
+      {
+        domain: "Hardware",
+        question: "DDR5 RAM won't fit into a DDR4 motherboard slot. Why?",
+        options: ["DDR5 is physically larger", "Key notch in different position", "DDR5 uses more pins", "Board only supports ECC"],
+        answer: 1,
+        explanation: "Each DDR generation has the notch (key) in a different position to physically prevent installing wrong type."
+      },
+      {
+        domain: "Hardware",
+        question: "Laser printer maintenance kit typically includes which two components?",
+        options: ["Toner + paper", "Fuser assembly + pickup rollers", "Print head + ink", "Network cable + driver"],
+        answer: 1,
+        explanation: "Maintenance kits contain the fuser assembly and pickup/separation rollers -- parts that wear from heat and friction."
+      },
+      {
+        domain: "Hardware",
+        question: "Vertical black line down every laser print page. Most likely cause?",
+        options: ["Low toner", "Scratch on photosensitive drum", "Fuser not heating", "Wrong paper"],
+        answer: 1,
+        explanation: "A drum scratch picks up toner in the same spot on every rotation, creating a consistent vertical line."
+      },
+      {
+        domain: "Hardware",
+        question: "Which M.2 key supports PCIe x4 (NVMe) connections?",
+        options: ["B key", "M key", "A key", "E key"],
+        answer: 1,
+        explanation: "M key supports PCIe x4 (NVMe). B key supports SATA/PCIe x2. B+M supports both at lower speeds."
+      },
+      {
+        domain: "Hardware",
+        question: "Inkjet prints missing colors and streaks. Cartridges full. Next step?",
+        options: ["Replace fuser", "Clean print heads", "Replace drum", "Calibrate paper feed"],
+        answer: 1,
+        explanation: "Clogged print head nozzles cause missing colors/streaks. Running print head cleaning is the appropriate next step."
+      },
+      {
+        domain: "Hardware",
+        question: "3D printer filament extrudes but does not stick to build plate. What needs adjustment?",
+        options: ["Nozzle temp", "Print bed leveling", "Filament diameter", "Print speed"],
+        answer: 1,
+        explanation: "If first layer does not adhere, print bed likely needs leveling/recalibration for correct nozzle-to-bed gap."
+      },
+      {
+        domain: "Hardware",
+        question: "Which memory detects and corrects single-bit errors, common in servers?",
+        options: ["DDR5", "ECC", "SODIMM", "VRAM"],
+        answer: 1,
+        explanation: "ECC (Error-Correcting Code) memory detects and corrects single-bit errors. Used in servers for data integrity."
+      },
+      {
+        domain: "Hardware",
+        question: "Which video connector has a locking clip that must be pressed to release?",
+        options: ["HDMI", "DisplayPort", "DVI", "VGA"],
+        answer: 1,
+        explanation: "Full-size DisplayPort has a locking clip. HDMI and DVI use friction-only connections."
+      },
+      // === VIRTUALIZATION & CLOUD (6 more) ===
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which hypervisor type runs directly on hardware without a host OS?",
+        options: ["Type 1 (bare-metal)", "Type 2 (hosted)", "Container", "Emulator"],
+        answer: 0,
+        explanation: "Type 1 hypervisors (ESXi, Hyper-V) run on bare metal. Type 2 (VirtualBox) runs on top of a host OS."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Developer uploads code; provider manages OS, runtime, and infrastructure. Which model?",
+        options: ["IaaS", "PaaS", "SaaS", "DaaS"],
+        answer: 1,
+        explanation: "PaaS provides runtime environment. Dev manages only code. Examples: Google App Engine, Heroku."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud characteristic allows automatic scaling based on demand?",
+        options: ["High availability", "Rapid elasticity", "Resource pooling", "Metered utilization"],
+        answer: 1,
+        explanation: "Rapid elasticity = automatic scaling. High availability = uptime through redundancy."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "VM is slow on host with 8GB RAM, VM allocated 6GB. Likely bottleneck?",
+        options: ["CPU overheating", "Host RAM starvation", "Storage full", "Network saturated"],
+        answer: 1,
+        explanation: "Host needs RAM for its own OS. With 6GB allocated to VM, only 2GB remains, causing excessive swapping."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which BIOS feature enables hardware-assisted virtualization?",
+        options: ["Secure Boot", "TPM 2.0", "Intel VT-x / AMD-V", "Fast Boot"],
+        answer: 2,
+        explanation: "Intel VT-x and AMD-V are CPU virtualization extensions that must be enabled in firmware for efficient VMs."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Company rents servers and firewalls from cloud provider but manages their own OS. Which model?",
+        options: ["IaaS", "PaaS", "SaaS", "Hybrid"],
+        answer: 0,
+        explanation: "IaaS provides raw compute. Customer manages OS and apps. Examples: AWS EC2, Azure VMs."
+      },
+      // === TROUBLESHOOTING (8 more) ===
+      {
+        domain: "Troubleshooting",
+        question: "After testing theory to determine cause, what is the next step in the 6-step methodology?",
+        options: ["Document findings", "Establish plan of action", "Identify the problem", "Verify functionality"],
+        answer: 1,
+        explanation: "Order: 1. Identify 2. Theory 3. Test 4. Plan 5. Verify 6. Document."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Tech replaced a failed drive and confirmed system boots. What is the NEXT step?",
+        options: ["Close ticket", "Document findings", "Test theory", "New theory"],
+        answer: 1,
+        explanation: "Step 6 is always Documentation. Verify functionality (Step 5) was already done."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "What safety precaution before servicing a laser printer fuser?",
+        options: ["Grounding strap", "Wait 30-60 min to cool", "Remove toner first", "Unplug network"],
+        answer: 1,
+        explanation: "Fuser operates at ~200°C (400°F). Allow 30-60 min cool-down to prevent severe burns."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Best ESD protection when working on components at a desk?",
+        options: ["Work on carpet", "Wear wool", "Anti-static wrist strap to chassis", "Keep PC plugged in"],
+        answer: 2,
+        explanation: "Anti-static wrist strap connected to metal chassis equalizes electrical potential, preventing ESD."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Which fire extinguisher class for electrical fires in server room?",
+        options: ["Class A (water)", "Class B (foam)", "Class C (CO2/dry chemical)", "Class D (metal)"],
+        answer: 2,
+        explanation: "Class C uses CO2 or dry chemical. NEVER water on electrical fires."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Paper jams every print, paper crumples on entry. Inspect first?",
+        options: ["Toner cartridge", "Fuser assembly", "Pickup rollers", "Print spooler"],
+        answer: 2,
+        explanation: "Worn/dirty pickup rollers fail to grab paper evenly, causing crumpling. Clean or replace rollers first."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Laser printer ghost images of prior page on every new print. Cause?",
+        options: ["Low toner", "Fuser overheating", "Incomplete drum cleaning", "Wrong paper weight"],
+        answer: 2,
+        explanation: "Ghost images = cleaning blade failed to remove residual toner from drum. Previous image transfers to next page."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "OS Not Found on boot. BIOS detects drive. First recovery command?",
+        options: ["chkdsk /f", "sfc /scannow", "bootrec /fixmbr", "gpupdate /force"],
+        answer: 2,
+        explanation: "OS Not Found with detected drive = MBR/GPT corruption. bootrec /fixmbr repairs MBR. Follow with /fixboot and /rebuildbcd if needed."
+      },
+      // === PORT QUESTIONS (added from gap analysis) ===
+      {
+        domain: "Networking",
+        question: "A technician needs to configure a firewall to allow encrypted remote command-line access to a Linux server. Which port must be opened?",
+        options: ["21", "22", "23", "3389"],
+        answer: 1,
+        explanation: "Port 22 (SSH) provides encrypted remote shell. Port 23 (Telnet) is unencrypted. Port 21 is FTP. Port 3389 is RDP."
+      },
+      {
+        domain: "Networking",
+        question: "A network administrator is troubleshooting why users cannot resolve domain names to IP addresses. Which port must be verified as accessible on the DNS server?",
+        options: ["25", "53", "80", "110"],
+        answer: 1,
+        explanation: "DNS uses UDP port 53 for queries. Port 25 is SMTP. Port 80 is HTTP. Port 110 is POP3."
+      },
+      {
+        domain: "Networking",
+        question: "A help desk technician needs to view a user's Windows desktop remotely using built-in Remote Desktop. Which port must be open on the firewall?",
+        options: ["22", "443", "3389", "8080"],
+        answer: 2,
+        explanation: "RDP uses port 3389. Port 22 is SSH. Port 443 is HTTPS. Port 8080 is alternate HTTP."
+      },
+      {
+        domain: "Networking",
+        question: "A technician is running cable requiring 10 Gbps connections to servers 80 meters away. Which cable category is the minimum?",
+        options: ["Cat5e", "Cat6", "Cat6a", "Cat7"],
+        answer: 2,
+        explanation: "Cat6a supports 10 Gbps at the full 100m distance. Cat6 supports 10 Gbps only up to 55m. Cat5e maxes at 1 Gbps."
+      },
+      {
+        domain: "Networking",
+        question: "A data center needs 40 Gbps connections between servers 25 meters apart in the same rack. Which cable category supports this?",
+        options: ["Cat6", "Cat6a", "Cat7", "Cat8"],
+        answer: 3,
+        explanation: "Cat8 supports 25-40 Gbps up to 30m. Cat6a and Cat7 max at 10 Gbps."
+      },
+      {
+        domain: "Networking",
+        question: "A technician terminates Ethernet cables with wire order: white-orange, orange, white-green, blue, white-blue, green, white-brown, brown. Which standard?",
+        options: ["T568A", "T568B", "Rollover", "Crossover"],
+        answer: 1,
+        explanation: "T568B uses orange/green pair order shown. T568A swaps orange and green (white-green, green, white-orange, blue...)."
+      },
+      {
+        domain: "Networking",
+        question: "A technician terminates fiber optic cable in an older closet using a push-and-twist bayonet connector. Which type?",
+        options: ["LC", "SC", "ST", "RJ45"],
+        answer: 2,
+        explanation: "ST (Straight Tip) uses bayonet push-and-twist. SC is square push-pull. LC is small latching connector."
+      },
+      {
+        domain: "Networking",
+        question: "A technician notices fiber optic cables with yellow jackets. Which fiber type?",
+        options: ["Multimode OM3", "Single-mode OS2", "Multimode OM1", "Plenum-rated copper"],
+        answer: 1,
+        explanation: "Yellow jacket = single-mode fiber (OS1/OS2). Orange/aqua = multimode. Single-mode uses laser, runs up to 100 km."
+      },
+      {
+        domain: "Networking",
+        question: "A technician suspects a faulty NIC. Which tool connects Tx to Rx pins on the NIC to test send/receive capability?",
+        options: ["Cable tester", "Loopback plug", "Tone generator", "Multimeter"],
+        answer: 1,
+        explanation: "A loopback plug connects transmit to receive pins. If the NIC detects its own signal, the NIC hardware works."
+      },
+      {
+        domain: "Networking",
+        question: "Office has intermittent wireless connectivity. Which tool identifies the least congested channel?",
+        options: ["Cable tester", "Tone probe", "Wi-Fi analyzer", "Multimeter"],
+        answer: 2,
+        explanation: "A Wi-Fi analyzer scans nearby channels, signal strength, and interference to recommend optimal channel."
+      },
+      {
+        domain: "Networking",
+        question: "A SOHO router connects to the ISP through a device converting digital LAN signals for ISP transmission. What is this?",
+        options: ["Switch", "Access point", "Modem", "Patch panel"],
+        answer: 2,
+        explanation: "A modem modulates digital signals for analog lines (cable, DSL, fiber) and demodulates incoming signals."
+      },
+      // === HARDWARE QUESTIONS ===
+      {
+        domain: "Hardware",
+        question: "After the Processing step, what is the correct order of the laser printer imaging process?",
+        options: [
+          "Charging, Exposing, Developing, Transferring, Fusing, Cleaning",
+          "Exposing, Charging, Developing, Transferring, Cleaning, Fusing",
+          "Charging, Developing, Exposing, Fusing, Transferring, Cleaning",
+          "Developing, Charging, Exposing, Transferring, Fusing, Cleaning"
+        ],
+        answer: 0,
+        explanation: "Correct sequence: Processing, Charging, Exposing, Developing, Transferring, Fusing, Cleaning (mnemonic: P.C.E.D.T.F.C.)."
+      },
+      {
+        domain: "Hardware",
+        question: "In the laser printer imaging process, what does the fuser do during the Fusing step?",
+        options: ["Applies toner to drum", "Removes excess toner from drum", "Melts toner into paper using heat and pressure", "Charges drum with uniform negative charge"],
+        answer: 2,
+        explanation: "The fuser uses ~200°C heat and pressure to melt toner into paper fibers. Without proper fusing, toner smears."
+      },
+      {
+        domain: "Hardware",
+        question: "A server needs striping speed + mirroring redundancy with four drives. Which RAID level?",
+        options: ["RAID 0", "RAID 1", "RAID 5", "RAID 10"],
+        answer: 3,
+        explanation: "RAID 10 (stripe of mirrors) needs min 4 drives. Combines RAID 0 speed with RAID 1 redundancy."
+      },
+      {
+        domain: "Hardware",
+        question: "A technician needs the fastest USB port for transferring large video files to an external drive. Which version?",
+        options: ["USB 2.0", "USB 3.0", "USB 3.2 Gen 2x2", "USB4"],
+        answer: 3,
+        explanation: "USB4 supports up to 40 Gbps. USB 3.2 Gen 2x2 = 20 Gbps. USB 3.0 = 5 Gbps. USB 2.0 = 480 Mbps."
+      },
+      {
+        domain: "Hardware",
+        question: "A technician builds a PC and the standard ATX power connector has how many pins?",
+        options: ["20", "24", "8", "6"],
+        answer: 1,
+        explanation: "Standard ATX motherboard power is 24 pins. Older ATX boards used 20 pins. EPS12V CPU power is 8 pins. PCIe power is 6 or 8 pins."
+      },
+      // === MOBILE DEVICES QUESTIONS ===
+      {
+        domain: "Mobile Devices",
+        question: "A user connects their USB-C laptop to a 4K monitor using the same port for charging and video. Which technology enables this?",
+        options: ["USB On-The-Go", "DisplayPort Alternate Mode", "USB Tethering", "Quick Charge"],
+        answer: 1,
+        explanation: "USB-C Alt Mode allows DisplayPort and HDMI to transmit over USB-C cable. Enables single-cable video + charging."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A customer uses their phone for contactless payments at a terminal. Which technology enables this at ~4 cm range?",
+        options: ["Bluetooth", "NFC", "Wi-Fi Direct", "Infrared"],
+        answer: 1,
+        explanation: "NFC (Near Field Communication) operates at ~4 cm range for tap-to-pay. Bluetooth range is much longer."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A user wants their phone to check email automatically. Which protocol does the phone use to retrieve emails from the server?",
+        options: ["SMTP", "IMAP", "HTTP", "FTP"],
+        answer: 1,
+        explanation: "IMAP retrieves emails and keeps them on the server. SMTP sends emails. POP3 downloads then deletes from server."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A laptop DC jack is loose and no longer charges. The power adapter works on other laptops. What is the correct replacement approach?",
+        options: ["Replace the entire motherboard", "Replace the DC jack (FRU if separate, or DC-in board)", "Replace the PSU only", "Use USB-C adapter"],
+        answer: 1,
+        explanation: "DC jack is a field-replaceable unit on many laptops. If soldered to motherboard, it requires soldering or motherboard replacement. Check service manual."
+      },
+      // === VIRTUALIZATION & CLOUD QUESTIONS ===
+      {
+        domain: "Virtualization & Cloud",
+        question: "A hospital keeps sensitive patient data on-premise but bursts compute workloads to a public cloud during peak demand. Which deployment model?",
+        options: ["Public Cloud", "Private Cloud", "Hybrid Cloud", "Community Cloud"],
+        answer: 2,
+        explanation: "Hybrid cloud combines private + public. Sensitive data stays on-premise while leveraging public cloud for peak capacity."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A company issues low-power thin clients to employees. The full desktop runs on centralized servers. Which technology is this?",
+        options: ["VPN", "VDI", "SaaS", "IaaS"],
+        answer: 1,
+        explanation: "VDI (Virtual Desktop Infrastructure) hosts full desktop environments on servers. Thin clients connect over the network."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Multiple customers use the same cloud infrastructure but cannot access each other's data. Which cloud characteristic is this?",
+        options: ["Rapid elasticity", "Resource pooling", "High availability", "Metered service"],
+        answer: 1,
+        explanation: "Resource pooling enables multi-tenancy — same physical resources shared securely among multiple customers."
+      },
+      // === TROUBLESHOOTING QUESTIONS ===
+      {
+        domain: "Troubleshooting",
+        question: "A desktop emits one long beep then two short beeps during POST with no video. Most likely cause?",
+        options: ["RAM not seated", "Power supply failure", "Video card/GPU error", "Hard drive failure"],
+        answer: 2,
+        explanation: "1 long + 2 short beeps = video card error. Continuous long beeps = RAM. Continuous short beeps = PSU."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A server emits continuous short beeps at startup and fans do not spin. Most likely cause?",
+        options: ["RAM not seated", "CPU overheating", "Video card failure", "Power supply failure"],
+        answer: 3,
+        explanation: "Continuous short beeps = power supply failure. RAM = continuous long beeps. No beep + no power = dead PSU."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laser printer outputs completely black pages. Which component is most likely at fault?",
+        options: ["Fuser assembly", "Primary charge roller", "Laser scanning unit", "Pickup rollers"],
+        answer: 1,
+        explanation: "If the primary charge roller fails to charge the drum, toner sticks to entire drum surface = completely black page."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laser printer outputs completely blank pages. Paper feeds, toner is present. Which component most likely at fault?",
+        options: ["Fuser assembly", "Primary charge roller", "Laser scanning unit", "Transfer roller"],
+        answer: 2,
+        explanation: "If laser fails, drum has no electrostatic image to attract toner. Result: blank page. Opposite of black page (charge roller failure)."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Users report Wi-Fi drops when microwave runs. AP is on 2.4 GHz. Most likely cause?",
+        options: ["DHCP lease timeout", "DNS resolution failure", "Electromagnetic interference (EMI)", "Signal attenuation from walls"],
+        answer: 2,
+        explanation: "Microwaves operate at ~2.45 GHz, overlapping 2.4 GHz Wi-Fi. Causes EMI. Fix: switch AP to 5 GHz."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A technician can ping a remote server by IP but not by hostname. Which command shows the DNS resolver cache on Windows?",
+        options: ["ipconfig /displaydns", "netstat -a", "tracert -d", "pathping -n"],
+        answer: 0,
+        explanation: "ipconfig /displaydns shows DNS resolver cache. ipconfig /flushdns clears it. netstat shows active connections."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laser printer fuser is overheating and leaving burn marks on paper. What is the immediate correct action?",
+        options: ["Replace toner cartridge", "Power off and let fuser cool before servicing", "Run calibration", "Print in draft mode"],
+        answer: 1,
+        explanation: "Fuser operates at ~200°C. Burn marks = fuser malfunction. Power off immediately and allow 30-60 min cool-down before servicing."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A projector displays a color tint (e.g., purple/green hue) on screen. What is the most likely cause?",
+        options: ["Bulb needs replacement", "Bent VGA pin or loose cable connection", "Air filter is clogged", "Keystone correction is off"],
+        answer: 1,
+        explanation: "Color tint from external source often = bent VGA pin or loose connection. Missing pin causes color shift. Check cable first."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which laptop component is most likely to fail due to mechanical wear from repeated opening and closing?",
+        options: ["CPU", "RAM", "Display hinge", "Wi-Fi card"],
+        answer: 2,
+        explanation: "Display hinges undergo constant mechanical stress and are a common failure point on older laptops."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A technician needs to replace a laptop keyboard. The keyboard is connected to the motherboard via what type of cable?",
+        options: ["SATA cable", "Ribbon cable (flex cable)", "USB cable", "HDMI cable"],
+        answer: 1,
+        explanation: "Laptop keyboards connect via ribbon/flex cables to the motherboard."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which laptop component uses a small coin-cell battery to maintain configuration when the main battery is removed?",
+        options: ["CMOS battery", "Lithium-ion main battery", "NVRAM module", "Capacitor bank"],
+        answer: 0,
+        explanation: "The CMOS battery (CR2032) maintains BIOS settings and clock."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A user\'s laptop fan runs constantly at high speed even when idle. Most likely cause?",
+        options: ["CPU overclocked", "Dust blocking air vents", "HDD failing", "Wi-Fi card needs update"],
+        answer: 1,
+        explanation: "Dust blocks airflow causing overheating. Fan runs faster to compensate."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A technician upgrades from 2.5-inch SATA SSD to M.2 NVMe. What must be verified first?",
+        options: ["Laptop supports SATA", "Laptop has M.2 slot supporting NVMe", "Drive is 2.5-inch", "Laptop has DDR5 RAM"],
+        answer: 1,
+        explanation: "M.2 NVMe requires M.2 slot with PCIe support. Some M.2 slots support SATA only."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A laptop boots but screen stays black. External monitor works. Most likely issue?",
+        options: ["GPU failed", "LCD panel or display cable fault", "Bad RAM", "Corrupt hard drive"],
+        answer: 1,
+        explanation: "External display working means GPU is fine. Internal display = LCD or LVDS/eDP cable issue."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which display technology uses organic compounds that emit light individually, no backlight?",
+        options: ["IPS LCD", "TN LCD", "OLED", "VA LCD"],
+        answer: 2,
+        explanation: "OLED pixels emit own light. LCD types (IPS, TN, VA) all need a backlight."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which display type offers the best viewing angles and color accuracy among LCD technologies?",
+        options: ["TN", "IPS", "OLED", "VA"],
+        answer: 1,
+        explanation: "IPS offers best color/angles of LCD. OLED is better but different category."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which display backlight type uses an inverter and may produce dim image if inverter fails?",
+        options: ["LED", "CCFL", "OLED", "Mini-LED"],
+        answer: 1,
+        explanation: "CCFL backlights need inverters. Inverter failure causes dim display with faint image visible."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "What is the primary advantage of Mini-LED over standard LCD?",
+        options: ["Higher refresh than OLED", "Better contrast via local dimming zones", "No backlight needed", "Lower power than E-Ink"],
+        answer: 1,
+        explanation: "Mini-LED uses thousands of tiny LEDs for local dimming zones, improving contrast."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which wearable primarily provides GPS, heart rate, and notification mirroring from smartphone?",
+        options: ["VR headset", "Smartwatch", "Fitness tracker", "AR glasses"],
+        answer: 1,
+        explanation: "Smartwatches combine fitness tracking with phone notifications and apps."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "To connect a Bluetooth keyboard to a tablet, what must first be enabled?",
+        options: ["Wi-Fi calling", "Bluetooth discovery mode", "NFC", "GPS"],
+        answer: 1,
+        explanation: "Bluetooth requires discovery/pairing mode on the host for initial connection."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which technology lets a smartphone unlock a hotel door by tapping against the lock?",
+        options: ["Bluetooth", "NFC", "Wi-Fi Direct", "Infrared"],
+        answer: 1,
+        explanation: "NFC at ~4cm is used for tap-to-unlock applications."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A smartphone battery drains extremely fast. Which setting is the most likely cause?",
+        options: ["High brightness with long screen timeout", "Manual date setting", "Dark mode enabled", "Battery saver enabled"],
+        answer: 0,
+        explanation: "High brightness + long timeout = biggest battery drain. Reduce both to improve life."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which mail protocol keeps emails on the server so they remain accessible on desktop after phone reads them?",
+        options: ["POP3", "IMAP", "SMTP", "MAPI"],
+        answer: 1,
+        explanation: "IMAP keeps emails on server. POP3 downloads and deletes from server."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which protocol is used to SEND email from a mobile device?",
+        options: ["IMAP", "POP3", "SMTP", "LDAP"],
+        answer: 2,
+        explanation: "SMTP (Simple Mail Transfer Protocol) sends outgoing email."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which technology lets a user switch carriers without visiting a store or swapping a physical card?",
+        options: ["Nano SIM swap", "eSIM reprogramming", "Bluetooth carrier switching", "Wi-Fi calling"],
+        answer: 1,
+        explanation: "eSIM is reprogrammable over-the-air to switch carriers without physical SIM."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which mobile technology is designed for low-bandwidth massive IoT device connections?",
+        options: ["5G eMBB", "LTE-M / NB-IoT", "4G LTE", "3G HSPA"],
+        answer: 1,
+        explanation: "LTE-M and NB-IoT are optimized for IoT with low data rates and long battery life."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A device adds Ethernet, multiple monitors, USB ports, and charges through one connection. What is it?",
+        options: ["USB hub", "Port replicator", "Docking station", "KVM switch"],
+        answer: 2,
+        explanation: "Docking station adds full functionality. Port replicator only extends existing ports."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A port replicator differs from a docking station by:",
+        options: ["Adding graphics card", "Only extending ports without adding functionality", "Providing NIC", "Charging laptop"],
+        answer: 1,
+        explanation: "Port replicator mirrors/extends. Docking station adds new hardware capabilities."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which laptop component converts touch input into coordinate data for the OS?",
+        options: ["Inverter", "Digitizer", "Backlight", "CCFL"],
+        answer: 1,
+        explanation: "Digitizer converts touch/stylus into coordinates. Separate layer from display panel."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A user wants wired internet sharing from phone to laptop. Which method?",
+        options: ["Hotspot", "Tethering", "Bluetooth pairing", "NFC"],
+        answer: 1,
+        explanation: "Tethering shares cellular data via USB. Hotspot shares via Wi-Fi."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which laptop antennas are typically located inside the screen bezel?",
+        options: ["Wi-Fi and Bluetooth antennas", "Cellular antennas only", "GPS antennas only", "NFC antennas"],
+        answer: 0,
+        explanation: "Wi-Fi and Bluetooth antennas are in the screen bezel. Disconnect them when replacing screen."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A user\'s phone has random camera activations and data usage spikes. Likely cause?",
+        options: ["Malicious app with permission abuse", "Battery failure", "Screen calibration issue", "Wi-Fi interference"],
+        answer: 0,
+        explanation: "Unexpected camera/gps use + data spikes = likely malware abusing permissions."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which biometric authentication method requires an IR camera for face recognition?",
+        options: ["Fingerprint scanner", "Iris scanner", "Facial recognition (Windows Hello)", "Voice recognition"],
+        answer: 2,
+        explanation: "Windows Hello facial recognition uses IR cameras to detect depth and prevent photo spoofing."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A laptop DC charging jack is loose. What is the correct approach?",
+        options: ["Replace motherboard", "Replace DC jack (FRU if separate)", "Replace PSU only", "Use USB-C only"],
+        answer: 1,
+        explanation: "DC jack is often a field-replaceable unit. Check service manual for replacement procedure."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which connector is Apple\'s proprietary reversible connector for iPhones (pre-USB-C)?",
+        options: ["USB-C", "Lightning", "Micro-USB", "Mini-USB"],
+        answer: 1,
+        explanation: "Lightning is Apple\'s proprietary 8-pin reversible connector for iPhones before USB-C adoption."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "Which USB standard supports DisplayPort Alternate Mode for video output?",
+        options: ["USB 2.0", "USB 3.0 Type-A", "USB-C", "USB Micro-B"],
+        answer: 2,
+        explanation: "USB-C supports Alternate Mode for video (DisplayPort, HDMI). Type-A does not."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "A technician needs to replace a laptop screen. What safety precaution is most important?",
+        options: ["Unplug battery and discharge static", "Remove the hard drive first", "Update the BIOS", "Remove the keyboard first"],
+        answer: 0,
+        explanation: "Unplug battery to prevent shorts. Discharge static using ESD wrist strap."
+      },
+      {
+        domain: "Networking",
+        question: "Which port does POP3 use for email retrieval?",
+        options: ["25", "110", "143", "993"],
+        answer: 1,
+        explanation: "POP3 uses port 110. IMAP uses 143. SMTP uses 25."
+      },
+      {
+        domain: "Networking",
+        question: "Which port does IMAP use for email retrieval?",
+        options: ["25", "110", "143", "995"],
+        answer: 2,
+        explanation: "IMAP uses port 143. POP3 uses 110. SMTP uses 25."
+      },
+      {
+        domain: "Networking",
+        question: "Which port is used by SNMP for network device monitoring queries?",
+        options: ["161", "162", "389", "445"],
+        answer: 0,
+        explanation: "SNMP queries use port 161. SNMP traps use 162. LDAP uses 389. SMB uses 445."
+      },
+      {
+        domain: "Networking",
+        question: "Which port is used by LDAP for directory services?",
+        options: ["389", "443", "636", "445"],
+        answer: 0,
+        explanation: "LDAP uses port 389. LDAPS (secure) uses 636."
+      },
+      {
+        domain: "Networking",
+        question: "Which OSI layer is responsible for routing between different networks?",
+        options: ["Layer 2 - Data Link", "Layer 3 - Network", "Layer 4 - Transport", "Layer 7 - Application"],
+        answer: 1,
+        explanation: "Layer 3 (Network) routes packets. Layer 2 switches within LAN. Layer 4 handles reliability."
+      },
+      {
+        domain: "Networking",
+        question: "At which OSI layer do switches primarily operate?",
+        options: ["Layer 1", "Layer 2", "Layer 3", "Layer 4"],
+        answer: 1,
+        explanation: "Switches forward frames based on MAC addresses (Layer 2). Routers operate at Layer 3."
+      },
+      {
+        domain: "Networking",
+        question: "At which OSI layer does TCP provide reliable data delivery?",
+        options: ["Layer 2", "Layer 3", "Layer 4", "Layer 5"],
+        answer: 2,
+        explanation: "TCP operates at Layer 4 (Transport), providing connection-oriented reliable delivery."
+      },
+      {
+        domain: "Networking",
+        question: "What is the TCP three-way handshake?",
+        options: ["SYN, SYN-ACK, ACK", "SYN, ACK, FIN", "SYN, SYN, ACK", "ACK, SYN, FIN"],
+        answer: 0,
+        explanation: "TCP three-way handshake: SYN (request), SYN-ACK (acknowledge), ACK (established)."
+      },
+      {
+        domain: "Networking",
+        question: "Which protocol is used to automatically assign IP addresses to network devices?",
+        options: ["DNS", "DHCP", "NAT", "ARP"],
+        answer: 1,
+        explanation: "DHCP (Dynamic Host Configuration Protocol) automatically assigns IP configurations."
+      },
+      {
+        domain: "Networking",
+        question: "What is the DORA process in DHCP?",
+        options: ["Discover, Offer, Request, Acknowledge", "Discover, Offer, Renew, Accept", "Domain, Offer, Route, Accept", "Direct, Open, Route, Acknowledge"],
+        answer: 0,
+        explanation: "DORA: Client discovers, server offers, client requests, server acknowledges."
+      },
+      {
+        domain: "Networking",
+        question: "Which DNS record type maps a hostname to an IPv6 address?",
+        options: ["A", "AAAA", "CNAME", "MX"],
+        answer: 1,
+        explanation: "AAAA maps name to IPv6. A maps to IPv4. CNAME is alias. MX is mail exchange."
+      },
+      {
+        domain: "Networking",
+        question: "Which DNS record type creates an alias from one domain to another?",
+        options: ["A", "AAAA", "CNAME", "NS"],
+        answer: 2,
+        explanation: "CNAME (Canonical Name) creates an alias. Example: www.example.com -> example.com."
+      },
+      {
+        domain: "Networking",
+        question: "Which wireless encryption protocol is currently the most secure and uses SAE?",
+        options: ["WEP", "WPA", "WPA2", "WPA3"],
+        answer: 3,
+        explanation: "WPA3 uses SAE (Simultaneous Authentication of Equals) for stronger protection against offline attacks."
+      },
+      {
+        domain: "Networking",
+        question: "Which PoE standard delivers up to 25.5W per port?",
+        options: ["802.3af", "802.3at", "802.3bt", "802.11ax"],
+        answer: 1,
+        explanation: "802.3at (PoE+) delivers 25.5W. 802.3af (PoE) delivers 15.4W. 802.3bt (PoE++) up to 100W."
+      },
+      {
+        domain: "Networking",
+        question: "Which connector type is used for single-mode and multimode fiber with a push-pull square design?",
+        options: ["LC", "SC", "ST", "MTRJ"],
+        answer: 1,
+        explanation: "SC connectors are square push-pull. LC is small form factor with latch. ST is bayonet twist."
+      },
+      {
+        domain: "Networking",
+        question: "Single-mode fiber typically uses what color jacket and light source?",
+        options: ["Orange jacket, LED", "Yellow jacket, Laser", "Aqua jacket, LED", "Blue jacket, Laser"],
+        answer: 1,
+        explanation: "Single-mode = yellow jacket, laser light source. Multimode = orange/aqua, LED/VCSEL."
+      },
+      {
+        domain: "Networking",
+        question: "Which network tool tests reachability and measures round-trip time to a remote host?",
+        options: ["ping", "tracert", "nslookup", "netstat"],
+        answer: 0,
+        explanation: "ping sends ICMP echo requests and measures RTT. tracert traces route hops."
+      },
+      {
+        domain: "Networking",
+        question: "Which command shows the path packets take to a destination and measures latency per hop?",
+        options: ["ping", "tracert", "ipconfig", "nslookup"],
+        answer: 1,
+        explanation: "tracert (traceroute) shows each router hop and latency. pathping combines ping + tracert."
+      },
+      {
+        domain: "Networking",
+        question: "Which command shows a Windows computer\'s IP configuration?",
+        options: ["ping", "ipconfig", "tracert", "nslookup"],
+        answer: 1,
+        explanation: "ipconfig displays IP address, subnet mask, default gateway, and DNS servers."
+      },
+      {
+        domain: "Networking",
+        question: "A router connects two networks using NAT. What is the primary purpose of NAT?",
+        options: ["Encrypt traffic", "Translate private IPs to public IPs", "Assign IP addresses", "Filter malicious packets"],
+        answer: 1,
+        explanation: "NAT translates private (RFC 1918) IPs to a public IP for internet access."
+      },
+      {
+        domain: "Networking",
+        question: "Which cable type is required for 10 Gbps Ethernet at the full 100 meter distance?",
+        options: ["Cat5e", "Cat6", "Cat6a", "Cat7"],
+        answer: 2,
+        explanation: "Cat6a supports 10 Gbps at 100m. Cat6 supports 10 Gbps only to 55m. Cat5e = 1 Gbps."
+      },
+      {
+        domain: "Networking",
+        question: "A technician needs to separate VoIP traffic from data traffic on the same physical switch. Which feature?",
+        options: ["PoE", "VLAN", "QoS", "Port mirroring"],
+        answer: 1,
+        explanation: "VLANs logically separate traffic on the same physical switch. QoS prioritizes traffic."
+      },
+      {
+        domain: "Networking",
+        question: "Which smart home protocol creates a low-power mesh network for IoT devices?",
+        options: ["Bluetooth", "Zigbee", "Wi-Fi", "NFC"],
+        answer: 1,
+        explanation: "Zigbee creates low-power mesh networks for smart home IoT devices."
+      },
+      {
+        domain: "Networking",
+        question: "A computer fails to get an IP address and uses 169.254.x.x. What is this called?",
+        options: ["Static IP", "APIPA", "DHCP reservation", "Loopback"],
+        answer: 1,
+        explanation: "APIPA (169.254.x.x) is self-assigned when DHCP server is unreachable."
+      },
+      {
+        domain: "Networking",
+        question: "Which of the following is a valid Class C private IP address per RFC 1918?",
+        options: ["10.0.0.1", "172.16.0.1", "192.168.1.1", "8.8.8.8"],
+        answer: 2,
+        explanation: "192.168.x.x is Class C private. 10.x.x.x is Class A. 172.16-31.x.x is Class B."
+      },
+      {
+        domain: "Networking",
+        question: "A cable tester shows wires 1, 2, 3, and 6 are not in the correct order. Which cable issue is this?",
+        options: ["Short circuit", "Split pair", "Open circuit", "Crossover"],
+        answer: 1,
+        explanation: "Split pairs occur when wires are not properly twisted with their pair partner, causing crosstalk."
+      },
+      {
+        domain: "Networking",
+        question: "Which type of firewall inspects the actual content of packets at the application layer?",
+        options: ["Packet filter", "Stateful firewall", "Next-Gen firewall (NGFW)", "Proxy firewall"],
+        answer: 2,
+        explanation: "NGFW inspects packet content at Layer 7. Stateful tracks connection state."
+      },
+      {
+        domain: "Hardware",
+        question: "Which CPU socket type is used by Intel Core processors in LGA 1700 format?",
+        options: ["AM5", "LGA 1700", "LGA 1200", "AM4"],
+        answer: 1,
+        explanation: "LGA 1700 is for Intel 12th/13th/14th gen. AM4/AM5 are AMD sockets."
+      },
+      {
+        domain: "Hardware",
+        question: "Which CPU socket uses PGA (pins on the CPU) rather than LGA?",
+        options: ["Intel LGA 1700", "AMD AM4", "Intel LGA 1200", "Intel LGA 2066"],
+        answer: 1,
+        explanation: "AMD AM4 uses PGA (pins on CPU). Intel uses LGA (pins on motherboard)."
+      },
+      {
+        domain: "Hardware",
+        question: "What must be applied between CPU heat spreader and cooler for efficient heat transfer?",
+        options: ["Isopropyl alcohol", "Thermal paste", "Dielectric grease", "Liquid metal"],
+        answer: 1,
+        explanation: "Thermal paste fills micro-gaps between CPU and cooler for heat conduction."
+      },
+      {
+        domain: "Hardware",
+        question: "Which PSU efficiency rating requires at least 80% efficiency at 20%, 50%, and 100% load?",
+        options: ["80 Plus Bronze", "80 Plus Gold", "80 Plus Platinum", "All 80 Plus ratings"],
+        answer: 3,
+        explanation: "All 80 Plus ratings require 80%+ efficiency. Gold = 87% at 50% load."
+      },
+      {
+        domain: "Hardware",
+        question: "Which motherboard chipset handles slower I/O functions like USB and SATA?",
+        options: ["Northbridge", "Southbridge (PCH)", "CPU memory controller", "BIOS chip"],
+        answer: 1,
+        explanation: "Southbridge/PCH handles I/O (USB, SATA, audio). Northbridge is integrated into modern CPUs."
+      },
+      {
+        domain: "Hardware",
+        question: "Which RAM characteristic describes the number of bits per clock cycle transferred?",
+        options: ["Latency (CAS)", "Channel width", "Data rate (MHz)", "Voltage"],
+        answer: 1,
+        explanation: "Channel width (e.g., 64-bit per channel) determines bits per cycle. Dual-channel doubles this."
+      },
+      {
+        domain: "Hardware",
+        question: "How many 64-bit channels does a single DIMM typically provide?",
+        options: ["1", "2", "4", "8"],
+        answer: 0,
+        explanation: "One DIMM = one 64-bit channel. Two DIMMs in matching slots = dual-channel (128-bit)."
+      },
+      {
+        domain: "Hardware",
+        question: "Which type of RAM is designed to detect and correct single-bit memory errors?",
+        options: ["DDR5", "ECC", "SODIMM", "VRAM"],
+        answer: 1,
+        explanation: "ECC (Error-Correcting Code) detects and corrects single-bit errors. Used in servers."
+      },
+      {
+        domain: "Hardware",
+        question: "Which storage interface uses a 7-pin data connector and a 15-pin power connector?",
+        options: ["M.2", "SATA", "SAS", "PATA"],
+        answer: 1,
+        explanation: "SATA uses 7-pin data + 15-pin power. SAS uses more pins. PATA was ribbon cable."
+      },
+      {
+        domain: "Hardware",
+        question: "Which SAS advantage over SATA is most relevant for enterprise deployment?",
+        options: ["Lower cost", "Higher reliability with dual-port capability", "Lighter cable", "Smaller connector"],
+        answer: 1,
+        explanation: "SAS drives support dual-port for redundancy. SATA is single-port and cheaper."
+      },
+      {
+        domain: "Hardware",
+        question: "An M.2 drive with a B key notch supports which interface?",
+        options: ["PCIe x4 only", "SATA or PCIe x2", "USB only", "NVMe only"],
+        answer: 1,
+        explanation: "B key supports SATA or PCIe x2. M key supports PCIe x4 (NVMe). B+M supports both."
+      },
+      {
+        domain: "Hardware",
+        question: "Which M.2 drive length is the most common for consumer SSDs?",
+        options: ["2230", "2242", "2280", "22110"],
+        answer: 2,
+        explanation: "2280 (22mm wide, 80mm long) is the most common M.2 SSD size. 22110 is for enterprise."
+      },
+      {
+        domain: "Hardware",
+        question: "Which laser printer component uses a laser to write the image on the drum?",
+        options: ["Primary charge roller", "Laser scanning unit", "Transfer roller", "Fuser assembly"],
+        answer: 1,
+        explanation: "The laser scanning unit writes the electrostatic image on the drum after charging."
+      },
+      {
+        domain: "Hardware",
+        question: "In a laser printer, which component applies toner to the electrostatic image on the drum?",
+        options: ["Developer roller", "Primary charge roller", "Transfer roller", "Fuser"],
+        answer: 0,
+        explanation: "The developer roller attracts toner and applies it to the charged areas of the drum."
+      },
+      {
+        domain: "Hardware",
+        question: "Which type of printer uses wax-based ink sticks melted into liquid?",
+        options: ["Laser", "Inkjet", "Thermal (dye-sublimation)", "Solid ink"],
+        answer: 3,
+        explanation: "Solid ink printers use wax sticks that melt into liquid ink. Used by Xerox."
+      },
+      {
+        domain: "Hardware",
+        question: "Which printer type uses a heated print head to transfer wax-based ink from ribbon to paper?",
+        options: ["Laser", "Thermal transfer", "Inkjet", "Impact"],
+        answer: 1,
+        explanation: "Thermal transfer uses heated pins to melt wax ink from ribbon onto paper."
+      },
+      {
+        domain: "Hardware",
+        question: "A dot-matrix printer output is faint and the ribbon appears dry. Which replacement is needed?",
+        options: ["Toner cartridge", "Printer ribbon cartridge", "Ink cartridge", "Fuser"],
+        answer: 1,
+        explanation: "Dot-matrix (impact) printers use ink ribbons. A dry/faint print means ribbon needs replacement."
+      },
+      {
+        domain: "Hardware",
+        question: "Which printer type is commonly used for multi-part carbon forms (e.g., shipping labels)?",
+        options: ["Laser", "Inkjet", "Impact/Dot-matrix", "Thermal"],
+        answer: 2,
+        explanation: "Impact printers use physical pins striking ribbon, making them ideal for multi-part carbon forms."
+      },
+      {
+        domain: "Hardware",
+        question: "What is the PCL (Printer Control Language)?",
+        options: ["Printer communication protocol", "Page description language by HP", "Network printer protocol", "File format for images"],
+        answer: 1,
+        explanation: "PCL is a page description language by HP. PostScript (PS) is by Adobe."
+      },
+      {
+        domain: "Hardware",
+        question: "Which Windows component manages printer drivers and print queues?",
+        options: ["Print Spooler", "Print Processor", "Printer Port Monitor", "Printer Class Driver"],
+        answer: 0,
+        explanation: "The Print Spooler service manages print jobs, queues, and driver interaction."
+      },
+      {
+        domain: "Hardware",
+        question: "Which USB connector type is rectangular and found on most desktop computers?",
+        options: ["USB Type-A", "USB Type-B", "USB Type-C", "USB Micro-B"],
+        answer: 0,
+        explanation: "USB Type-A is the standard rectangular host connector. Type-B is square for printers."
+      },
+      {
+        domain: "Hardware",
+        question: "Which USB connector type is square with beveled corners and commonly used for printers?",
+        options: ["USB Type-A", "USB Type-B", "USB Type-C", "USB Mini-B"],
+        answer: 1,
+        explanation: "USB Type-B is the squarish connector used on printers, scanners, and some external drives."
+      },
+      {
+        domain: "Hardware",
+        question: "Which video connector supports both digital video AND audio over a single cable?",
+        options: ["DVI", "VGA", "HDMI", "DisplayPort"],
+        answer: 2,
+        explanation: "HDMI supports video + audio. DisplayPort also supports both. DVI and VGA are video-only."
+      },
+      {
+        domain: "Hardware",
+        question: "Which video connector uses a latch/locking mechanism to prevent accidental disconnection?",
+        options: ["HDMI", "DisplayPort", "DVI", "VGA"],
+        answer: 1,
+        explanation: "Full-size DisplayPort has a locking clip. HDMI and DVI are friction-only."
+      },
+      {
+        domain: "Hardware",
+        question: "A technician needs to dispose of old thermal paste. Which document provides disposal instructions?",
+        options: ["AUP", "SDS (Safety Data Sheet)", "SLA", "Service manual"],
+        answer: 1,
+        explanation: "SDS (formerly MSDS) provides handling and disposal instructions for chemicals."
+      },
+      {
+        domain: "Hardware",
+        question: "Which SATA revision supports up to 6 Gbps transfer speed?",
+        options: ["SATA 1.0", "SATA 2.0", "SATA 3.0", "SATA 4.0"],
+        answer: 2,
+        explanation: "SATA 3.0 supports 6 Gbps. SATA 2.0 = 3 Gbps. SATA 1.0 = 1.5 Gbps."
+      },
+      {
+        domain: "Hardware",
+        question: "A technician installs a new SSD, but the OS does not show it in File Explorer. Where should the technician check first?",
+        options: ["Device Manager", "Disk Management", "BIOS", "Task Manager"],
+        answer: 1,
+        explanation: "New drives need to be initialized and formatted in Disk Management before Windows Explorer can see them."
+      },
+      {
+        domain: "Hardware",
+        question: "Which BIOS/UEFI setting must be enabled for virtualization software to use hardware acceleration?",
+        options: ["Secure Boot", "Intel VT-x / AMD-V", "Fast Boot", "TPM 2.0"],
+        answer: 1,
+        explanation: "Intel VT-x (or AMD-V) must be enabled in BIOS for hardware-assisted virtualization."
+      },
+      {
+        domain: "Hardware",
+        question: "A technician wants to ensure only authorized OS bootloaders run on a system. Which UEFI feature?",
+        options: ["Secure Boot", "Fast Boot", "CSM/Legacy", "PXE Boot"],
+        answer: 0,
+        explanation: "Secure Boot verifies the OS bootloader is digitally signed and trusted."
+      },
+      {
+        domain: "Hardware",
+        question: "Which PC speaker beep pattern indicates a RAM problem during POST?",
+        options: ["1 long, 2 short", "Continuous long beeps", "1 short beep", "Continuous short beeps"],
+        answer: 1,
+        explanation: "Continuous long beeps = RAM error. 1 long + 2 short = video error. Short beeps = PSU."
+      },
+      {
+        domain: "Hardware",
+        question: "Continuous short beeps at POST with no fans spinning. Most likely cause?",
+        options: ["RAM error", "Power supply failure", "CPU overheating", "Video card failure"],
+        answer: 1,
+        explanation: "Continuous short beeps + no fans = PSU failure. Fans not spinning suggests no power delivery."
+      },
+      {
+        domain: "Hardware",
+        question: "Which safety device protects against voltage spikes from lightning or power grid surges?",
+        options: ["UPS", "Surge protector", "Power strip", "Voltage regulator"],
+        answer: 1,
+        explanation: "Surge protectors absorb voltage spikes. UPS provides battery backup + surge protection."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud deployment model combines private on-premise infrastructure with public cloud services?",
+        options: ["Public cloud", "Private cloud", "Hybrid cloud", "Community cloud"],
+        answer: 2,
+        explanation: "Hybrid cloud connects private on-prem with public cloud for workload flexibility."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud computing characteristic means resources are pooled and shared among multiple customers?",
+        options: ["Rapid elasticity", "Resource pooling", "Measured service", "On-demand self-service"],
+        answer: 1,
+        explanation: "Resource pooling enables multi-tenancy. Customers share physical resources virtually isolated."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud characteristic allows users to provision resources without human interaction with the provider?",
+        options: ["On-demand self-service", "Rapid elasticity", "Measured service", "Broad network access"],
+        answer: 0,
+        explanation: "On-demand self-service: users provision resources through web portal without provider interaction."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A company uses Microsoft Office 365 and Salesforce. They do not manage any servers. Which cloud model?",
+        options: ["IaaS", "PaaS", "SaaS", "XaaS"],
+        answer: 2,
+        explanation: "SaaS: provider manages everything. Users just use the application."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A developer needs a platform to deploy code without managing OS or runtime. Which cloud model?",
+        options: ["IaaS", "PaaS", "SaaS", "DaaS"],
+        answer: 1,
+        explanation: "PaaS provides the runtime environment. Developer only manages application code."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A company rents EC2 instances on AWS, manages the OS, installs apps, and configures security. Which model?",
+        options: ["IaaS", "PaaS", "SaaS", "Serverless"],
+        answer: 0,
+        explanation: "IaaS provides raw virtual servers. Customer manages OS and all layers above."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which virtualization technology runs containers without a full hypervisor, sharing the host OS kernel?",
+        options: ["Type 1 hypervisor", "Type 2 hypervisor", "Containerization", "Emulation"],
+        answer: 2,
+        explanation: "Containers (Docker, LXC) share host kernel. Lightweight vs VMs. Not a full hypervisor approach."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A VM with 4 vCPUs, 16GB RAM, and 100GB storage is showing poor disk performance. Which host resource is likely bottlenecked?",
+        options: ["CPU", "RAM", "Storage I/O", "Network"],
+        answer: 2,
+        explanation: "Poor disk performance despite adequate CPU/RAM = storage I/O bottleneck. Check disk queue length."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which type of hypervisor is VMware vSphere/ESXi?",
+        options: ["Type 1 (Bare-metal)", "Type 2 (Hosted)", "Container engine", "Emulator"],
+        answer: 0,
+        explanation: "ESXi is Type 1, runs directly on hardware. VirtualBox/VMware Workstation are Type 2."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which hypervisor type is VMware Workstation or Oracle VirtualBox?",
+        options: ["Type 1", "Type 2", "Container", "Emulator"],
+        answer: 1,
+        explanation: "Workstation and VirtualBox are Type 2, running on top of a host OS."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "What is the primary advantage of containerization over full virtualization?",
+        options: ["Lower overhead, faster startup, denser deployment", "Better isolation", "Supports any guest OS", "Can run on any hypervisor"],
+        answer: 0,
+        explanation: "Containers share host kernel, using fewer resources and starting faster than full VMs."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud service model provides virtual desktops to users?",
+        options: ["IaaS", "PaaS", "SaaS", "DaaS (Desktop as a Service)"],
+        answer: 3,
+        explanation: "DaaS delivers virtual desktops (e.g., Windows 365, Azure Virtual Desktop). Users access via thin client."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud characteristic ensures a service remains accessible if individual components fail?",
+        options: ["Elasticity", "High availability", "Fault tolerance", "Scalability"],
+        answer: 1,
+        explanation: "High availability uses redundancy to minimize downtime. Fault tolerance means zero downtime."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which characteristic means you only pay for what you use in cloud computing?",
+        options: ["On-demand", "Measured service (metered)", "Broad access", "Resource pooling"],
+        answer: 1,
+        explanation: "Metered/measured service: usage is tracked and billed (like utility billing)."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "A startup needs to scale web servers from 2 to 200 instances during a flash sale. Which cloud characteristic?",
+        options: ["Reliability", "Rapid elasticity", "High availability", "Fault tolerance"],
+        answer: 1,
+        explanation: "Rapid elasticity enables automatic scaling from 2 to 200 based on demand during flash sales."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which cloud characteristic describes the ability to access services from any device with internet?",
+        options: ["On-demand self-service", "Broad network access", "Resource pooling", "Measured service"],
+        answer: 1,
+        explanation: "Broad network access means cloud resources accessible from phones, laptops, tablets via standard protocols."
+      },
+      {
+        domain: "Virtualization & Cloud",
+        question: "What is the minimum free RAM a host should reserve when allocating RAM to multiple VMs?",
+        options: ["None - allocate all to VMs", "2-4GB minimum for host OS", "Allocate based on number of vCPUs", "Minimum 50% to host"],
+        answer: 1,
+        explanation: "Host OS needs 2-4GB minimum. Starving host RAM causes VM thrashing and performance issues."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "In CompTIA\'s troubleshooting methodology, after verifying full functionality, what is the final step?",
+        options: ["Identify the problem", "Document findings", "Establish new theory", "Plan next action"],
+        answer: 1,
+        explanation: "Step 6: Document findings, actions, and outcomes. Critical for knowledge base and future reference."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A user\'s PC shuts down randomly after 20 minutes of gaming. Fans are loud. What should the tech check first?",
+        options: ["Replace the PSU", "Check CPU/GPU temperatures for overheating", "Reinstall OS", "Update drivers"],
+        answer: 1,
+        explanation: "Shutdowns under load + loud fans = thermal issue. Check temps first."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A PC powers on but shows nothing on screen. No POST beeps at all. What should the tech check first?",
+        options: ["Hard drive", "Power connections to motherboard", "RAM", "GPU"],
+        answer: 1,
+        explanation: "No power to motherboard (CPU fan may spin from PSU but board not powered). Check 24-pin ATX and 8-pin CPU power."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laptop battery charges to only 60% capacity and stops. What is the most likely explanation?",
+        options: ["Battery needs calibration or has degraded", "Charger is faulty", "Power management driver issue", "BIOS setting limiting charge"],
+        answer: 0,
+        explanation: "Lithium-ion batteries degrade over time. Reduced max capacity = normal battery wear."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A Windows PC BSODs with error MEMORY_MANAGEMENT. Which hardware is most likely at fault?",
+        options: ["Hard drive", "RAM", "CPU", "Motherboard"],
+        answer: 1,
+        explanation: "MEMORY_MANAGEMENT error = RAM issue. Test with memtest86 or replace one stick at a time."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A Windows PC BSODs with error SYSTEM_SERVICE_EXCEPTION after a driver update. What is the best first step?",
+        options: ["Reinstall Windows", "Boot Safe Mode and roll back driver", "Replace the video card", "Run SFC"],
+        answer: 1,
+        explanation: "BSOD after specific driver update = roll back driver. Safe Mode prevents affected driver from loading."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A user reports their PC takes 10+ minutes to boot. Once booted it is slow until programs are opened. Which hardware is likely failing?",
+        options: ["CPU", "RAM", "Hard drive (spinning HDD)", "Power supply"],
+        answer: 2,
+        explanation: "Very slow boot + slow initial response = failing HDD. Check SMART status and replace with SSD."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A user reports their external USB hard drive is not detected when plugged into any port. Where should the tech check first?",
+        options: ["Replace the USB cable", "Check Disk Management for the drive", "Replace the motherboard", "Reinstall chipset drivers"],
+        answer: 1,
+        explanation: "First check Disk Management. Drive may be detected but not assigned a drive letter."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A user cannot print to a network printer. Other users can print. What should the tech check first?",
+        options: ["Printer power", "Network connectivity", "Print spooler service on user's PC", "Replace toner"],
+        answer: 2,
+        explanation: "One user unable to print while others can = user\'s print spooler or driver issue. Restart spooler service."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Multiple users cannot print to a network printer. What should the tech check first?",
+        options: ["Each user's print spooler", "Printer power and network connection", "Replace all toner cartridges", "Update printer drivers"],
+        answer: 1,
+        explanation: "All users affected = printer offline or network issue. Check printer power, display, and network link."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laser printer produces pages with white streaks running vertically. What is the most likely cause?",
+        options: ["Low toner or clogged toner dispenser", "Fuser failure", "Pickup roller wear", "Paper tray alignment"],
+        answer: 0,
+        explanation: "White streaks = toner not reaching drum evenly. Could be low toner or obstruction in toner path."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laser printer prints with a faint repetitive mark about every 3.14 inches (drum circumference). What is causing this?",
+        options: ["Fuser roller damage", "Scratched photosensitive drum", "Low toner", "Paper feed issue"],
+        answer: 1,
+        explanation: "Repeating marks at drum circumference interval = drum defect. Replace drum/toner cartridge."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laser printer prints with a repetitive mark every ~3.8 inches (fuser roller circumference). What is the issue?",
+        options: ["Drum damage", "Fuser roller damage/scratched", "Toner cartridge low", "Transfer roller failure"],
+        answer: 1,
+        explanation: "Repetitive marks at fuser roller circumference = fuser roller has heat damage or foreign object."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "An inkjet printer prints with missing horizontal lines across text. What is the most likely cause?",
+        options: ["Low ink or clogged printhead nozzles", "Fuser failure", "Wrong paper type", "Driver corruption"],
+        answer: 0,
+        explanation: "Horizontal banding/missing lines = clogged printhead nozzles. Run printhead cleaning cycle."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A technician spills water on a laptop. What is the correct immediate action?",
+        options: ["Turn it on to check if it works", "Power off, disconnect battery, dry with towel and rice", "Blow dry with high heat", "Keep using it, water evaporates"],
+        answer: 1,
+        explanation: "Power off immediately, disconnect battery, remove all power sources. Air dry 48+ hours before testing."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A laptop trackpad is not responding. An external USB mouse works fine. What should the tech check?",
+        options: ["Replace motherboard", "Check if Fn key combo disabled trackpad", "Reinstall OS", "Replace hard drive"],
+        answer: 1,
+        explanation: "Most laptops have Fn+F-key combination to disable trackpad. Check and toggle the function lock."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A projector bulb warning light indicates the lamp needs replacement. What safety precaution is most important?",
+        options: ["Unplug projector immediately", "Wait until bulb cools (30+ min) before handling", "Wear ESD strap", "Use a different bulb brand"],
+        answer: 1,
+        explanation: "Projector bulbs operate at extreme temperatures. Allow 30+ min cool-down to prevent burns."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A monitor displays \'No Signal\' message. The computer is on and fans spin. What should the tech check first?",
+        options: ["Replace the monitor", "Check the video cable connection at both ends", "Replace video card", "Reinstall graphics driver"],
+        answer: 1,
+        explanation: "No Signal + PC running = cable connection issue. Check cable at both computer and monitor ends."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A thin client cannot connect to the VDI server. Other thin clients work. What is the most likely issue?",
+        options: ["VDI server is down", "Network cable or port for this client", "Thin client needs OS reinstall", "Power supply failed"],
+        answer: 1,
+        explanation: "Single thin client affected = local network connectivity issue (cable, port, NIC). Check link light."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "After replacing a failed drive in RAID 5, the array begins rebuilding but performance is very slow. Is this expected?",
+        options: ["No, it indicates a problem", "Yes, RAID rebuilds heavily tax I/O and slow system", "No, replace the controller", "Yes, format the array"],
+        answer: 1,
+        explanation: "RAID rebuilds are I/O-intensive. Performance degradation during rebuild is normal and expected."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A user reports \'This app has been blocked by your system administrator\' when installing software. What is the cause?",
+        options: ["App is malware", "User lacks admin privileges or UAC blocking", "Hard drive full", "App incompatible with OS"],
+        answer: 1,
+        explanation: "Standard users cannot install most apps. Run as Administrator or contact IT for elevated rights."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A user reports constant pop-up ads in their browser even with pop-up blocker enabled. What should the tech check?",
+        options: ["Browser is out of date", "Malicious browser extensions/add-ons", "Internet speed too slow", "Monitor resolution incorrect"],
+        answer: 1,
+        explanation: "Malicious extensions cause pop-ups despite browser blocker. Check and remove unknown extensions."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A Windows PC repeatedly boots to \'Your PC ran into a problem and needs to restart\'. Which tool helps identify the cause?",
+        options: ["Task Manager", "Event Viewer (System logs)", "Device Manager", "Performance Monitor"],
+        answer: 1,
+        explanation: "Event Viewer System logs contain crash dumps and error codes at time of BSOD."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A technician follows proper safety procedures. Which item should the technician remove before working inside a computer?",
+        options: ["Clothing", "Watch and jewelry", "Shoes", "Glasses"],
+        answer: 1,
+        explanation: "Remove watches, rings, and metal jewelry to prevent short circuits and ESD."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "Which tool measures electrical values like voltage, resistance, and continuity?",
+        options: ["Cable tester", "Multimeter", "Tone generator", "Loopback plug"],
+        answer: 1,
+        explanation: "Multimeter measures voltage, resistance, continuity. Essential for PSU and cable troubleshooting."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A PC is plugged into a surge protector but still died during a nearby lightning strike. What additional protection should be added?",
+        options: ["Higher joule rating surge protector", "UPS with surge protection and battery backup", "Voltage regulator only", "Power conditioner"],
+        answer: 1,
+        explanation: "UPS provides battery backup + surge protection. Allows graceful shutdown during power events."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A user reports that their monitor shows a distorted image with wavy lines. Nearby there is a large speaker. What is the cause?",
+        options: ["Monitor resolution too high", "Electromagnetic interference (EMI) from speaker", "Monitor refresh rate incorrect", "Bad video cable"],
+        answer: 1,
+        explanation: "Unshielded speakers near a monitor can cause EMI, distorting display. Move speakers away."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "A server room AC fails on a hot day. Several servers shut down. What likely triggered the shutdown?",
+        options: ["Power surge", "Thermal protection threshold exceeded", "Network failure", "Power supply overload"],
+        answer: 1,
+        explanation: "Servers have thermal sensors. When ambient temp exceeds threshold, they shut down to prevent damage."
+      },
+      {
+        domain: "Troubleshooting",
+        question: "After cleaning dust from a PC with compressed air, the PC no longer boots. Fans spin but no POST. What likely happened?",
+        options: ["Component dislodged by forceful air", "Dust shorted motherboard", "Fan connector broke", "Power supply died"],
+        answer: 0,
+        explanation: "Compressed air can dislodge RAM, expansion cards, or connectors. Reseat all components and cables."
+      },
+      {
+        domain: "Networking",
+        question: "Which hardware tool is specifically designed to trace and identify individual wires within a cable bundle?",
+        options: ["Cable certifier", "Line tester", "Toner & probe kit", "Wire mapper"],
+        answer: 2,
+        explanation: "A toner & probe kit uses a tone generator and inductive probe to trace and identify individual wires within a cable bundle."
+      },
+      {
+        domain: "Networking",
+        question: "Which tool is used for attaching network cables to a patch panel?",
+        options: ["Cable crimper", "Punchdown tool", "Cable certifier", "Needle-nose pliers"],
+        answer: 1,
+        explanation: "A punchdown tool terminates wires into patch panels, keystone jacks, and punchdown blocks by seating wires into insulation-displacement connectors."
+      },
+      {
+        domain: "Networking",
+        question: "Which hardware tool is used to verify the integrity and connectivity of network cables?",
+        options: ["Cable tester", "Toner & probe kit", "Signal tracer", "Bandwidth tester"],
+        answer: 0,
+        explanation: "A cable tester verifies connectivity by checking for shorts, opens, and miswiring in network cables."
+      },
+      {
+        domain: "Networking",
+        question: "Which hardware tool is used to test the functionality of a NIC?",
+        options: ["Signal tracer", "Continuity tester", "Multimeter", "Loopback plug"],
+        answer: 3,
+        explanation: "A loopback plug connects transmit pins to receive pins, allowing a NIC to send and receive data for self-testing."
+      },
+      {
+        domain: "Networking",
+        question: "Which device enables network traffic monitoring without interrupting the data flow?",
+        options: ["Transceiver", "Repeater", "Ethernet adapter", "Network tap"],
+        answer: 3,
+        explanation: "A network tap provides a passive monitoring point that copies traffic passing through the link without disrupting data flow."
+      },
+      {
+        domain: "Hardware",
+        question: "Which display technology is most commonly used in modern computing devices?",
+        options: ["LCD", "OLED", "Plasma", "CRT"],
+        answer: 0,
+        explanation: "LCD is the most common display technology in modern computing, offering good balance of cost, power efficiency, and performance."
+      },
+      {
+        domain: "Hardware",
+        question: "Which characteristic is NOT a feature of IPS display technology?",
+        options: ["High color quality", "Fast response times", "Wide viewing angles", "Low viewing angles"],
+        answer: 3,
+        explanation: "IPS panels feature high color quality, fast response times, and wide viewing angles. Low viewing angles is characteristic of TN panels."
+      },
+      {
+        domain: "Hardware",
+        question: "Which characteristic is NOT a feature of TN display technology?",
+        options: ["Fast response times", "Low color quality", "Low viewing angles", "Wide viewing angles"],
+        answer: 3,
+        explanation: "TN panels feature fast response times, low color quality, and low viewing angles. Wide viewing angles are characteristic of IPS panels."
+      },
+      {
+        domain: "Hardware",
+        question: "Which characteristic is NOT a feature of VA display technology?",
+        options: ["High contrast ratios", "Good viewing angles", "Good color quality", "Low viewing angles"],
+        answer: 3,
+        explanation: "VA panels feature high contrast ratios, good viewing angles, and good color quality. Low viewing angles are characteristic of TN panels."
+      },
+      {
+        domain: "Hardware",
+        question: "What is a key feature of OLED display technology?",
+        options: ["Requires backlight for screen illumination", "Uses organic compounds that emit light with electric current", "Lower contrast ratio than LCD panels", "Standard rigid glass substrate only"],
+        answer: 1,
+        explanation: "OLED uses organic compounds that emit light when current passes through — no backlight needed. This enables exceptional contrast, true blacks, and flexible screens."
+      },
+      {
+        domain: "Hardware",
+        question: "Which is true about Mini-LED displays?",
+        options: ["Do not require a backlight to illuminate the screen", "Use smaller densely packed LEDs for refined backlight control", "Provide true black levels by turning off individual pixels", "Use self-emissive pixels for color accuracy"],
+        answer: 1,
+        explanation: "Mini-LED uses smaller, densely packed LEDs as backlight, enabling more local dimming zones for excellent contrast and high peak brightness."
+      },
+      {
+        domain: "Hardware",
+        question: "IPS, TN, VA, and OLED are all implementations of LCD display technology.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "OLED is not an LCD technology. IPS, TN, and VA are LCD panel types. OLED uses self-emissive organic pixels with no backlight."
+      },
+      {
+        domain: "Hardware",
+        question: "Which device is capable of performing both input and output functions?",
+        options: ["Game controller", "Barcode reader", "Touch screen", "Graphics tablet"],
+        answer: 2,
+        explanation: "A touch screen acts as both input (touch sensing) and output (display). Game controllers, barcode readers, and graphics tablets are input-only."
+      },
+      {
+        domain: "Mobile Devices",
+        question: "What is the function of a digitizer in a mobile device?",
+        options: ["Produces visual output on the screen", "Renders graphics for the display", "Translates touch input into digital signals for processing", "Provides wireless network connectivity"],
+        answer: 2,
+        explanation: "A digitizer converts analog touch input from stylus or finger into digital signals the device can process. It is an input component distinct from the display."
+      },
+      {
+        domain: "Hardware",
+        question: "What is the function of an inverter in older LCD display systems?",
+        options: ["Converts AC to DC for device power", "Converts DC to AC for CCFL backlights", "Increases voltage for CPU operation", "Regulates power to prevent surges"],
+        answer: 1,
+        explanation: "An inverter converts DC to AC to supply voltage to CCFL backlights in older LCD panels. OLED displays and modern LED-backlit LCDs don't need inverters."
+      },
+      {
+        domain: "Hardware",
+        question: "Which display attribute describes 'the range of colors a display can reproduce'?",
+        options: ["Pixel density", "Refresh rate", "Screen resolution", "Color gamut"],
+        answer: 3,
+        explanation: "Color gamut refers to the range of colors a display can reproduce. Pixel density = pixels per area. Refresh rate = updates per second. Screen resolution = total pixels."
+      },
+      {
+        domain: "Hardware",
+        question: "Which display attribute describes 'the number of times the screen updates the image per second'?",
+        options: ["Pixel density", "Refresh rate", "Screen resolution", "Color gamut"],
+        answer: 1,
+        explanation: "Refresh rate (measured in Hz) describes how many times the display updates per second. Pixel density = pixels per area. Screen resolution = total pixels. Color gamut = color range."
+      },
+      {
+        domain: "Networking",
+        question: "What do T568A and T568B standards define?",
+        options: ["Shielding requirements for twisted-pair cabling", "Pinout configuration for RJ45 connectors in Ethernet cabling", "Twist rate of each wire pair in a cable", "Plenum-rated cable coating standards"],
+        answer: 1,
+        explanation: "T568A and T568B define the pinout and wire color assignments for RJ45 connectors in twisted-pair Ethernet cabling."
+      },
+      {
+        domain: "Networking",
+        question: "Which is a characteristic of coaxial cabling?",
+        options: ["Contains multiple twisted pairs of copper wires", "Features a single copper conductor with insulation and shielding", "Uses light pulses for data transmission", "Primarily used for telephone networks"],
+        answer: 1,
+        explanation: "Coaxial cable has a single copper conductor surrounded by insulation, a metallic shield, and an outer jacket. Used for cable TV and broadband Internet."
+      },
+      {
+        domain: "Networking",
+        question: "Which twisted-pair cabling type has an additional protective cover to reduce signal interference from outside sources?",
+        options: ["Coax", "STP", "UTP", "Twinax"],
+        answer: 1,
+        explanation: "STP (Shielded Twisted Pair) has an extra foil or braid shield around the twisted pairs to reduce external EMI. UTP lacks this shielding."
+      },
+      {
+        domain: "Networking",
+        question: "Which feature is characteristic of direct burial STP cabling?",
+        options: ["Plenum-rated jacket for fire resistance", "Water and chemical resistant jacket for underground installation", "Designed for use in air-handling spaces", "Lightweight indoor-only installation"],
+        answer: 1,
+        explanation: "Direct burial STP has a durable, water/chemical-resistant jacket for underground installation. Plenum-rated cable is for air-handling spaces, not burial."
+      },
+      {
+        domain: "Networking",
+        question: "Wires in twisted-pair cabling are twisted around each other to reduce signal interference from adjacent wire pairs.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "Twisting wire pairs cancels electromagnetic interference (crosstalk) from adjacent pairs. Different twist rates per pair further reduce interference."
+      },
+      {
+        domain: "Networking",
+        question: "Which does NOT describe UTP cabling?",
+        options: ["Used in Ethernet and telephone systems", "Low cost and easy to install", "Shielded to reduce external interference", "Uses RJ45 connectors in Ethernet networks"],
+        answer: 2,
+        explanation: "UTP is unshielded — it lacks shielding to reduce external interference. STP (Shielded Twisted Pair) provides that feature."
+      },
+      {
+        domain: "Networking",
+        question: "A plenum space (e.g., between a dropped ceiling and structural ceiling) requires plenum-rated cabling with a fire-retardant jacket.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "Plenum spaces are used for air circulation. Plenum-rated cable has a fire-retardant jacket that does not emit toxic smoke if burned."
+      },
+      {
+        domain: "Networking",
+        question: "Which is a characteristic of single-mode fiber optics?",
+        options: ["Supports transmission distances up to 2 km", "Uses LED light sources", "Uses laser light for long-distance transmission", "Typically costs less than multimode fiber"],
+        answer: 2,
+        explanation: "Single-mode fiber uses laser light to transmit data over long distances (often exceeding 100 km). It typically costs more than multimode fiber."
+      },
+      {
+        domain: "Networking",
+        question: "Which is a characteristic of multimode fiber optics?",
+        options: ["Uses laser light sources for transmission", "Supports transmission distances up to 2 km", "Supports transmission distances exceeding 100 km", "Typically costs more than single-mode fiber"],
+        answer: 1,
+        explanation: "Multimode fiber uses LED light sources and supports distances up to about 2 km. It is generally less expensive than single-mode fiber."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 10 — Connectors
+      {
+        domain: "Hardware",
+        question: "What is the standard maximum cable length for an eSATA external connection?",
+        options: ["1 meter", "2 meters", "3 meters", "5 meters"],
+        answer: 1,
+        explanation: "eSATA has a standard maximum cable length of 2 meters. It supports hot-swappable external storage connections at up to 6 Gbps (eSATA 3.0)."
+      },
+      {
+        domain: "Hardware",
+        question: "A technician has a cable with one connector type and needs to connect it to a device with a different connector type. What device allows this?",
+        options: ["Cable adapter (connector form factor adjustment)", "Signal amplifier", "Powered USB hub", "KVM switch"],
+        answer: 0,
+        explanation: "A cable adapter changes the connector form factor, allowing different connector types to be mated together."
+      },
+      {
+        domain: "Hardware",
+        question: "Which connector is commonly used for telephone equipment and dial-up networking connections?",
+        options: ["RJ45", "RJ11", "F-type", "BNC"],
+        answer: 1,
+        explanation: "RJ11 is the standard connector for telephone equipment, dial-up networking, and uses twisted-pair copper cabling internally."
+      },
+      {
+        domain: "Hardware",
+        question: "Which of the following is a characteristic of the F-type connector?",
+        options: ["Bayonet-style twist-and-lock design", "Threaded screw-on connector used with coaxial cabling", "Snap-in latching connector for fiber optic", "Keyed connector for twisted-pair cabling"],
+        answer: 1,
+        explanation: "F-type connectors are threaded (screw-on) and used with coaxial cabling for satellite/cable TV and broadband cable modem connections."
+      },
+      {
+        domain: "Hardware",
+        question: "Which connector types are commonly used with fiber-optic cabling?",
+        options: ["RCA and BNC", "LC, ST, and SC", "VGA and DVI", "RJ45 and RJ11"],
+        answer: 1,
+        explanation: "LC (Lucent Connector), ST (Straight Tip), and SC (Subscriber Connector) are all standard fiber-optic connector types."
+      },
+      {
+        domain: "Hardware",
+        question: "What device secures individual wires directly onto metal contacts to form permanent, solderless connections in a wiring closet?",
+        options: ["Patch panel", "Punchdown block", "Keystone wall plate", "Wire junction box"],
+        answer: 1,
+        explanation: "A punchdown block secures individual wires onto metal contacts using a punchdown tool, creating permanent solderless connections."
+      },
+      {
+        domain: "Hardware",
+        question: "Which connector types were commonly used in older mobile devices and are non-reversible?",
+        options: ["USB Type-A and USB Type-B", "MicroUSB and MiniUSB", "USB-C and Thunderbolt", "Lightning and USB-C"],
+        answer: 1,
+        explanation: "MicroUSB and MiniUSB are non-reversible (one-direction) connector types used in older mobile devices. USB-C is reversible."
+      },
+      {
+        domain: "Hardware",
+        question: "Which connector type is commonly used to provide power to internal hardware components such as fans and older drives inside a computer case?",
+        options: ["SATA power connector", "Molex connector", "Berg connector", "EPS12V connector"],
+        answer: 1,
+        explanation: "The Molex connector (4-pin) is commonly used to provide power to case fans, older PATA drives, and other internal components."
+      },
+      {
+        domain: "Hardware",
+        question: "Which proprietary 8-pin connector is used for charging, data transfer, and audio output in iOS devices (pre-USB-C)?",
+        options: ["FireWire", "Thunderbolt", "Lightning", "USB Micro-B"],
+        answer: 2,
+        explanation: "Lightning is Apple's proprietary 8-pin reversible connector used in iPhones and iPads before the transition to USB-C."
+      },
+      {
+        domain: "Hardware",
+        question: "Which connector type is a serial communication copper connector commonly found on older PCs, networking equipment, and industrial hardware?",
+        options: ["PS/2", "DB-9", "RG-6", "VGA"],
+        answer: 1,
+        explanation: "DB-9 (DE-9) is a 9-pin serial connector used for RS-232 serial communication on older PCs, networking equipment (console ports), and industrial hardware."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 10 — RAM
+      {
+        domain: "Hardware",
+        question: "What is the most common memory module form factor used in laptops?",
+        options: ["DIMM", "SODIMM", "ECC RAM", "CRIMM"],
+        answer: 1,
+        explanation: "SODIMM (Small Outline DIMM) is the compact memory module form factor used in laptops and small-form-factor systems."
+      },
+      {
+        domain: "Hardware",
+        question: "Which type of RAM module features separate electrical contacts on each side of the module, with each side using a different circuit?",
+        options: ["SIMM (Single Inline Memory Module)", "DIMM (Dual Inline Memory Module)", "SODIMM", "RIMM"],
+        answer: 1,
+        explanation: "DIMM has separate electrical contacts on each side (dual inline), meaning each side uses a different electrical circuit. SIMM has contacts on both sides but they share the same circuit."
+      },
+      {
+        domain: "Hardware",
+        question: "What is the purpose of the notch on a RAM module's contact surface?",
+        options: ["Improve heat dissipation", "Ensure proper alignment and prevent incompatible memory installation", "Increase data transfer speed", "Enable dual-channel operation"],
+        answer: 1,
+        explanation: "The notch (key) on a RAM module ensures proper alignment and physically prevents installing incompatible memory types (e.g., DDR3 in a DDR4 slot)."
+      },
+      {
+        domain: "Hardware",
+        question: "Which characteristics correctly describe Static RAM (SRAM)?",
+        options: ["Non-volatile and used as primary storage", "Faster than DRAM, volatile, and used for CPU cache", "Slower than DRAM and less expensive", "Non-volatile and slower than DRAM"],
+        answer: 1,
+        explanation: "SRAM is faster than DRAM, volatile (loses data when power is off), used for CPU cache memory, and more expensive than DRAM."
+      },
+      {
+        domain: "Hardware",
+        question: "Which characteristics describe Dynamic RAM (DRAM)?",
+        options: ["Non-volatile and faster than SRAM", "Volatile, slower than SRAM, used as primary storage, less expensive than SRAM", "Non-volatile and used for CPU cache", "Volatile and more expensive than SRAM"],
+        answer: 1,
+        explanation: "DRAM is volatile, slower than SRAM, widely used as primary storage (regular RAM modules), and less expensive than SRAM."
+      },
+      {
+        domain: "Hardware",
+        question: "SDRAM coordinates its operation with other internal PC components by relying on the signal sent by the system clock.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "SDRAM (Synchronous DRAM) synchronizes with the system clock to coordinate its operations with other PC components, unlike older asynchronous DRAM."
+      },
+      {
+        domain: "Hardware",
+        question: "SDRAM modules of different generations (e.g., DDR3 and DDR4) can be mixed on the same motherboard.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "Different SDRAM generations are NOT backward compatible. DDR3, DDR4, and DDR5 have different notch positions, pin counts, voltages, and signaling — they cannot be mixed."
+      },
+      {
+        domain: "Hardware",
+        question: "Which memory module specifications apply to DDR3 SDRAM?",
+        options: ["288 contact pins, 64 GB maximum per module", "240 contact pins, 16 GB maximum per module, notch prevents incompatible installation", "240 contact pins, 32 GB maximum per module", "288 contact pins, 128 GB maximum per module"],
+        answer: 1,
+        explanation: "DDR3 SDRAM has 240 contact pins, typically up to 16 GB maximum capacity per module, and has a unique notch position preventing installation in DDR4/DDR5 slots."
+      },
+      {
+        domain: "Hardware",
+        question: "Which memory module specifications apply to DDR4 SDRAM?",
+        options: ["240 contact pins, 16 GB maximum per module", "288 contact pins, 64 GB maximum per module", "240 contact pins, 32 GB maximum per module", "288 contact pins, 32 GB maximum per module"],
+        answer: 1,
+        explanation: "DDR4 SDRAM has 288 contact pins, supports up to 64 GB maximum capacity per module, and has a unique notch position different from DDR3."
+      },
+      {
+        domain: "Hardware",
+        question: "Which memory module specifications apply to DDR5 SDRAM?",
+        options: ["240 contact pins, 32 GB maximum per module", "288 contact pins, 64 GB maximum per module", "288 contact pins, 128 GB maximum per module", "240 contact pins, 16 GB maximum per module"],
+        answer: 1,
+        explanation: "DDR5 SDRAM has 288 contact pins (same count as DDR4 but different notch position), and supports up to 64 GB maximum capacity per module."
+      },
+      {
+        domain: "Hardware",
+        question: "What is the name of the extra bit used in certain RAM types to detect data errors by tracking whether the count of 1-bits in a byte is even or odd?",
+        options: ["Checksum", "CRC", "Parity bit", "Hash digest"],
+        answer: 2,
+        explanation: "A parity bit stores information about the count of bits set to 1 in a byte. It is examined at different stages to detect data corruption."
+      },
+      {
+        domain: "Hardware",
+        question: "Which statement correctly describes ECC (Error-Correcting Code) RAM?",
+        options: ["ECC RAM can only detect errors but cannot correct them", "ECC RAM can detect and correct single-bit memory errors", "ECC RAM offers better performance than non-ECC RAM", "ECC RAM is the same as parity RAM"],
+        answer: 1,
+        explanation: "ECC RAM can detect AND correct single-bit memory errors automatically. Parity RAM can only detect errors, not correct them. ECC is not interchangeable with parity."
+      },
+      {
+        domain: "Hardware",
+        question: "A technician has a motherboard with DDR4 slots. They attempt to install a DDR3 SODIMM in a DDR4 SODIMM slot. What happens?",
+        options: ["It fits and works but runs at DDR3 speeds", "It will not fit — the notch is in a different position", "It fits but will damage the motherboard", "It works but runs at lower voltage"],
+        answer: 1,
+        explanation: "Different DDR generations have key notches in different positions to physically prevent installation of incompatible memory types."
+      },
+      // === EXAMCOMPASS QUESTIONS ===
+      {
+        domain: "Hardware",
+        question: "The platters in a magnetic hard drive spin at a rate measured in:",
+        options: ["Revolutions per second", "Iterations per minute", "Revolutions per minute", "Iterations per second"],
+        answer: 2,
+        explanation: "HDD platter speed is measured in RPM (Revolutions Per Minute). Common speeds: 5400, 7200, 10000, and 15000 RPM."
+      },
+      {
+        domain: "Hardware",
+        question: "What is the maximum RPM value available in modern HDDs?",
+        options: ["10000", "5400", "15000", "7200"],
+        answer: 2,
+        explanation: "15000 RPM is the fastest available HDD spindle speed. 10000 RPM and 7200 RPM are also common but slower."
+      },
+      {
+        domain: "Hardware",
+        question: "Which storage media drive form factor is used in laptop computers?",
+        options: ["1.8-inch", "2.5-inch", "3.5-inch", "5.25-inch"],
+        answer: 1,
+        explanation: "2.5-inch is the standard HDD/SSD form factor for laptops. 3.5-inch is for desktops."
+      },
+      {
+        domain: "Hardware",
+        question: "Which HDD form factor is used in desktop computers?",
+        options: ["1.8-inch", "2.5-inch", "3.5-inch", "5.25-inch"],
+        answer: 2,
+        explanation: "3.5-inch is the standard HDD form factor for desktop computers. 2.5-inch is used in laptops."
+      },
+      {
+        domain: "Hardware",
+        question: "Which statement about NVMe is correct?",
+        options: ["It is a general-purpose interface for various hardware devices", "It was developed specifically for SSDs and uses the PCIe interface", "It is capped at a maximum data transfer rate of 6 Gbps", "It is an older standard superseded by SATA"],
+        answer: 1,
+        explanation: "NVMe was developed specifically for SSDs and uses the PCIe interface for high-speed data transfer. SATA caps at 6 Gbps."
+      },
+      {
+        domain: "Hardware",
+        question: "Which interface is designed for high-redundancy, multi-drive configurations in mission-critical environments?",
+        options: ["SATA", "NVMe", "SAS", "PATA"],
+        answer: 2,
+        explanation: "SAS (Serial Attached SCSI) is optimized for high redundancy, multi-drive daisy-chain configurations in servers and data centers."
+      },
+      {
+        domain: "Hardware",
+        question: "Which of the following is an older SSD form factor that was superseded by M.2?",
+        options: ["mSATA", "NVMe", "SATA Express", "mPCIe"],
+        answer: 0,
+        explanation: "mSATA was an early SSD form factor for portable devices, later superseded by M.2 which supports both SATA and NVMe."
+      },
+      {
+        domain: "Hardware",
+        question: "Which of the following are standard form factors for SSDs?",
+        options: ["iSCSI and MicroSD", "M.2 and mSATA", "PCI-X and NVMe", "SODIMM and DIMM"],
+        answer: 1,
+        explanation: "M.2 and mSATA are standard SSD form factors. iSCSI is a protocol, PCI-X is a bus, NVMe is an interface, SODIMM/DIMM are RAM."
+      },
+      {
+        domain: "Hardware",
+        question: "Which RAID level does NOT provide fault tolerance?",
+        options: ["RAID 1", "RAID 5", "RAID 6", "RAID 0", "RAID 10"],
+        answer: 3,
+        explanation: "RAID 0 (striping) provides no fault tolerance. Any single drive failure causes complete data loss."
+      },
+      {
+        domain: "Hardware",
+        question: "In a configuration using the minimum required number of drives, which RAID levels provide the highest amount of usable storage space?",
+        options: ["RAID 1 and RAID 6", "RAID 0 and RAID 5", "RAID 10 and RAID 5", "RAID 1 and RAID 0"],
+        answer: 1,
+        explanation: "RAID 0 (min 2 drives, 100% usable) and RAID 5 (min 3 drives) provide the highest usable capacity at minimum drive counts."
+      },
+      {
+        domain: "Hardware",
+        question: "Which RAID level provides the greatest level of redundancy (can tolerate the most drive failures)?",
+        options: ["RAID 5", "RAID 6", "RAID 10", "RAID 1"],
+        answer: 1,
+        explanation: "RAID 6 (disk striping with double parity) requires minimum 4 drives and can tolerate up to 2 simultaneous drive failures."
+      },
+      {
+        domain: "Hardware",
+        question: "Which RAID level offers the best performance?",
+        options: ["RAID 5", "RAID 1", "RAID 6", "RAID 0"],
+        answer: 3,
+        explanation: "RAID 0 (striping) offers the best performance due to parallel reads/writes across all drives, but provides no redundancy."
+      },
+      {
+        domain: "Hardware",
+        question: "Which of the following describes a characteristic of flash drives?",
+        options: ["They contain mechanical moving parts", "They require a dedicated card reader", "They are volatile storage media", "They are solid-state, rewritable, and plug-and-play via USB"],
+        answer: 3,
+        explanation: "Flash drives are solid-state (no moving parts), non-volatile, rewritable, and plug-and-play via USB across most devices."
+      },
+      {
+        domain: "Hardware",
+        question: "RAID 0 (disk striping) is best suited for which scenario?",
+        options: ["Systems requiring maximum data protection", "Systems where performance takes precedence over fault tolerance", "Systems needing the highest redundancy", "Systems with only one drive"],
+        answer: 1,
+        explanation: "RAID 0 strips data across drives for maximum performance but offers zero fault tolerance — any drive failure causes total data loss."
+      },
+      {
+        domain: "Hardware",
+        question: "RAID 5 is best described as:",
+        options: ["Disk mirroring", "Disk striping with parity", "Disk striping with double parity", "A stripe of mirrors"],
+        answer: 1,
+        explanation: "RAID 5 uses disk striping with distributed parity, requiring minimum 3 drives. Can survive one drive failure."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 12 (Missed Q2)
+      {
+        domain: "Hardware",
+        question: "Due to space limitations, the shift to digital content, and the rise of faster storage alternatives, modern laptops no longer include a built-in version of which storage medium?",
+        options: ["M.2 SATA drives", "Optical drives", "PCIe NVMe drives", "eSATA drives"],
+        answer: 1,
+        explanation: "Optical drives (CD/DVD/Blu-ray) have been phased out of modern laptops. Digital distribution replaced physical media, and M.2/NVMe SSDs provide faster, smaller storage alternatives."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 12 (Missed Q10 - converted from multi-select)
+      {
+        domain: "Hardware",
+        question: "Which of the following is NOT a CPU power connector type?",
+        options: ["4-pin 12V connector", "4+4-pin 12V connector", "8-pin 12V connector", "8-pin PCIe connector"],
+        answer: 3,
+        explanation: "CPU power connectors include 4-pin 12V, 4+4-pin 12V (compatible with 4-pin and 8-pin slots), and 8-pin 12V. The 8-pin PCIe connector supplies power to graphics cards, not the CPU."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 12 (Missed Q11 - converted from multi-select)
+      {
+        domain: "Hardware",
+        question: "Which connector type is commonly used to supply additional power to a dedicated graphics card?",
+        options: ["4-pin 12V connector", "6+2-pin PCIe connector", "ATX 24-pin main connector", "SATA power connector"],
+        answer: 1,
+        explanation: "6-pin and 8-pin (or 6+2-pin) PCIe power connectors provide supplemental power to graphics cards. The 4-pin 12V connector powers the CPU. The ATX 24-pin is the main motherboard power connector."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 13 (Missed Q13)
+      {
+        domain: "Hardware",
+        question: "A type of CPU architecture where a single physical CPU package contains more than one physical processing unit on a single integrated circuit is referred to as:",
+        options: ["Multiprocessor system architecture", "Multicore architecture", "Modular processor design architecture", "Multithreading architecture"],
+        answer: 1,
+        explanation: "Multicore architecture places multiple independent processing cores on a single CPU die. Multiprocessor systems use multiple separate physical CPU chips. Multithreading is logical (not physical) parallelism."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 13 (Missed Q16 - converted from multi-select)
+      {
+        domain: "Hardware",
+        question: "What is the primary function of a capture card?",
+        options: ["To output high-resolution video signals to a display", "To capture external video and audio input for recording or streaming", "To improve gaming graphics rendering performance", "To connect additional USB peripheral devices"],
+        answer: 1,
+        explanation: "A capture card captures video and audio input from external sources (game consoles, cameras) for recording or live streaming. Video output is handled by a graphics card."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 14 (Missed Q8 - converted from multi-select)
+      {
+        domain: "Hardware",
+        question: "Which statement is true about PCL (Printer Control Language) compared to PostScript?",
+        options: ["PCL is slower than PostScript due to more complex processing", "PCL is better suited for professional graphic design work", "PCL is more resource-intensive than PostScript", "PCL is less demanding on printer memory and processing power than PostScript"],
+        answer: 3,
+        explanation: "PCL is less demanding on printer memory and CPU, making it more efficient for high-volume everyday printing. PostScript excels at professional graphics but requires more printer resources."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 14 (Missed Q9 - converted from multi-select)
+      {
+        domain: "Hardware",
+        question: "Which statement accurately describes PostScript compared to PCL?",
+        options: ["PostScript is generally faster for high-volume everyday printing", "PostScript is better suited for professional design and desktop publishing", "PostScript was developed by Hewlett-Packard", "PostScript is less demanding on printer memory"],
+        answer: 1,
+        explanation: "PostScript (by Adobe) is the industry standard for professional graphics and desktop publishing. It is slower and more resource-intensive than PCL but offers superior rendering quality."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 14 (Missed Q10)
+      {
+        domain: "Hardware",
+        question: "Which of the following refers to software embedded within an MFD that provides basic instructions for its hardware to initialize and execute tasks?",
+        options: ["Device driver", "Middleware", "Print spooler", "Firmware"],
+        answer: 3,
+        explanation: "Firmware is embedded software stored in ROM that provides low-level control of device hardware. Device drivers allow the OS to communicate with hardware. The print spooler manages the print job queue."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 14 (Missed Q19)
+      {
+        domain: "Hardware",
+        question: "Which print quality setting typically offers the lowest resolution, fastest print speed, and most efficient toner or ink usage?",
+        options: ["Standard", "Default", "Automatic", "Draft"],
+        answer: 3,
+        explanation: "Draft mode uses minimal ink or toner at the lowest resolution for maximum print speed. Standard and default settings balance quality and speed. Automatic lets the printer decide based on content."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 14 (Missed Q23)
+      {
+        domain: "Hardware",
+        question: "A user wants to scan a document from a multifunction printer and access it remotely from a personal online storage account. Which feature should be configured?",
+        options: ["Web print service", "Scan to network folder", "Network file share", "Cloud service"],
+        answer: 3,
+        explanation: "Cloud service integration allows scanning directly to cloud storage (OneDrive, Google Drive, Dropbox). Scan to network folder saves to a local network share, which is not accessible remotely without a VPN."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 15 (Missed Q2)
+      {
+        domain: "Hardware",
+        question: "Before installing a new toner cartridge in a laser printer, it is recommended to gently rock it back and forth several times in a horizontal motion to distribute toner evenly.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "Rocking a new toner cartridge horizontally distributes toner powder evenly inside the cartridge, preventing clumps and ensuring consistent print density throughout its lifespan."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 15 (Missed Q5)
+      {
+        domain: "Hardware",
+        question: "In an inkjet printer, the replaceable consumable component that stores and supplies the colorant for printing is called the:",
+        options: ["Thermal printhead", "Ink cartridge", "Drum unit", "Transfer ribbon"],
+        answer: 1,
+        explanation: "The ink cartridge is the replaceable consumable that holds the ink. The printhead sprays ink but may be integrated with the cartridge or separate. Drum units and transfer ribbons are laser/impact printer components."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 15 (Missed Q6)
+      {
+        domain: "Hardware",
+        question: "Which inkjet printer component sprays microscopic droplets of ink through nozzles to form text or images on paper?",
+        options: ["Imaging drum", "Corona wire", "Printhead", "Fuser assembly"],
+        answer: 2,
+        explanation: "The printhead houses microscopic nozzles that precisely fire ink droplets onto paper. Imaging drum, corona wire, and fuser assembly are all components of laser printers, not inkjet."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 15 (Missed Q9 - converted from multi-select)
+      {
+        domain: "Hardware",
+        question: "Which is a recommended method for cleaning a clogged inkjet printhead?",
+        options: ["Wipe the nozzles firmly with a dry cotton swab", "Apply acetone to dissolve dried ink deposits", "Run the printer's built-in printhead cleaning utility", "Blow compressed air at high pressure into the nozzles"],
+        answer: 2,
+        explanation: "The printer's built-in cleaning cycle is the safest first step. If needed, a lint-free cloth lightly dampened with distilled water or isopropyl alcohol can be used. Dry swabs may scratch nozzles; acetone and compressed air risk damage."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 15 (Missed Q10)
+      {
+        domain: "Hardware",
+        question: "Most modern inkjet printers allow ink cartridge replacement while the printer is powered on to ensure proper detection and alignment of new cartridges.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "Modern inkjet printers support hot-swapping cartridges while powered on. The printer detects the new cartridge and runs an automatic alignment cycle. Always check manufacturer guidance for specific models."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 15 (Missed Q18)
+      {
+        domain: "Hardware",
+        question: "Which type of printing paper is designed to create duplicate copies simultaneously during the printing process without the use of carbon sheets?",
+        options: ["Thermal paper", "Duplex paper", "Multipart (carbonless) paper", "Photo paper"],
+        answer: 2,
+        explanation: "Multipart (carbonless) paper creates duplicate copies through pressure transfer from impact printers. Used for invoices and forms. Duplex refers to double-sided printing, not duplicate copies."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 15 (Missed Q19 - converted from multi-select)
+      {
+        domain: "Hardware",
+        question: "Which symptom most likely indicates that an impact printer's ribbon needs replacement?",
+        options: ["Frequent paper jams during operation", "Faded or light print output on the page", "Paper feeding too slowly through the tractor feed", "Loud grinding noise during carriage movement"],
+        answer: 1,
+        explanation: "Faded or light print and repetitive smudging of characters are classic signs of a worn-out printer ribbon. Paper jams and feeding issues indicate mechanical roller or paper path problems."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 16 (Missed Q1)
+      {
+        domain: "Virtualization & Cloud",
+        question: "A company needs to run accounting software designed for Windows XP on a Windows 11 host. What is the most practical modern solution?",
+        options: ["Enable Windows XP compatibility mode in Windows 11", "Replace the legacy app with a modern accounting package", "Set up a dual-boot configuration with Windows XP", "Install Windows XP in a virtual machine on the current system"],
+        answer: 3,
+        explanation: "Running Windows XP in a VM is most practical — it runs concurrently with Windows 11, provides full compatibility, and isolates the legacy OS. Compatibility mode is often insufficient. Dual-boot prevents simultaneous use."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 16 (Missed Q6)
+      {
+        domain: "Virtualization & Cloud",
+        question: "Enforcing strong password protection on the hypervisor management interface is less critical than applying the same level of password security to individual virtual machines.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "The hypervisor management interface controls ALL virtual machines, so strong password protection is even MORE critical. A compromised hypervisor grants access to every VM running on the host."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 16 (Missed Q10 - converted from multi-select)
+      {
+        domain: "Virtualization & Cloud",
+        question: "Which factor is most critical for storage performance in a virtualized environment?",
+        options: ["File system type on the guest VM", "CPU utilization of the host", "Low latency and high IOPS from the storage subsystem", "Hypervisor vendor selection"],
+        answer: 2,
+        explanation: "Low latency and high IOPS are the critical factors for virtual machine storage performance. The storage subsystem's ability to handle many concurrent I/O requests with minimal delay determines VM performance."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 16 (Missed Q21)
+      {
+        domain: "Virtualization & Cloud",
+        question: "A type of cloud infrastructure shared by several organizations with similar security, compliance, or industry requirements is known as:",
+        options: ["Federated cloud", "Distributed cloud", "Shared cloud", "Community cloud"],
+        answer: 3,
+        explanation: "Community cloud is shared among organizations with common interests (compliance, security, industry). Examples include government agencies, healthcare consortiums, and research institutions with shared requirements."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q1)
+      {
+        domain: "Networking",
+        question: "Which of the following is a primary cause of port flapping on a switch?",
+        options: ["Outdated device firmware", "Mismatched speed and duplex settings", "Excessive network traffic", "Incorrect network topology"],
+        answer: 1,
+        explanation: "Mismatched speed and duplex settings is a primary cause of port flapping. Loose/faulty cabling is the other. Outdated firmware and excessive traffic are not primary causes of port flapping."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q2)
+      {
+        domain: "Networking",
+        question: "Which issue is directly caused by port flapping?",
+        options: ["High network latency", "Permanent loss of connectivity", "Intermittent connectivity", "Excessive bandwidth usage"],
+        answer: 2,
+        explanation: "Port flapping causes intermittent connectivity as the port repeatedly goes up/down. Degraded data transfer speeds are also a direct result. High latency and permanent loss are not directly caused by flapping."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q11)
+      {
+        domain: "Hardware",
+        question: "In laser printing, vertical lines on every page indicate a problem with which component?",
+        options: ["Imaging drum", "Printhead nozzles", "Fuser unit", "Toner cartridge"],
+        answer: 0,
+        explanation: "Vertical lines on laser printer output indicate a damaged or worn imaging drum. Printhead nozzles are for inkjet printers, not laser."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q20)
+      {
+        domain: "Hardware",
+        question: "Documents are stuck in the print queue and not printing. What should a technician try first?",
+        options: ["Clear all print jobs from the queue", "Verify the network connection status", "Check for paper jams", "Restart the print spooler service"],
+        answer: 3,
+        explanation: "Restarting the Print Spooler service clears stalled jobs and resets the spooling system — the recommended first step for stuck print queues."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q21)
+      {
+        domain: "Hardware",
+        question: "What is a common cause of speckling on laser printer pages?",
+        options: ["Clogged printhead nozzles", "Paper dust, debris, or excess toner buildup", "Defective ink cartridge", "Low fuser temperature"],
+        answer: 1,
+        explanation: "Paper dust, debris, or excess toner buildup causes speckling on laser output. Leaking toner cartridges and contaminated imaging drums are also common causes. Printhead nozzles are inkjet-only."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q22)
+      {
+        domain: "Hardware",
+        question: "An inkjet printer leaves small dark spots randomly across each page. What is a likely cause?",
+        options: ["Defective toner cartridge", "Dirty or damaged drum unit", "Excess paper dust, debris, or ink residue on the paper path", "Low fuser temperature"],
+        answer: 2,
+        explanation: "Excess dust, debris, or ink residue on the paper path causes random dark spots on inkjet output. Partial printhead clogs and leaking ink cartridges are other common causes. Toner and drum are laser-only."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q24)
+      {
+        domain: "Hardware",
+        question: "Which can cause a grinding noise during laser printer operation?",
+        options: ["Low toner levels", "Small foreign objects stuck in the paper path", "Incorrect page orientation", "Outdated printer driver"],
+        answer: 1,
+        explanation: "Foreign objects or paper pieces in the paper path cause grinding noises. Other causes: worn paper feed rollers, faulty fuser rollers, worn drum gears, or malfunctioning printhead carriage."
+      },
+      // Source: ExamCompass 220-1201 Practice Test 22 (Missed Q26)
+      {
+        domain: "Hardware",
+        question: "Where should you verify default page orientation settings for a printer?",
+        options: ["Print dialog options", "Application settings", "Printer driver settings", "Printer utility settings"],
+        answer: 2,
+        explanation: "Printer driver settings contain the default configuration for page orientation. The print dialog shows per-job settings, not the default."
+      }
+    ];
+
+    const state = {
+      mode: "study",
+      setType: "all",
+      domain: "all",
+      count: 20,
+      questions: [],
+      currentIndex: 0,
+      correct: 0,
+      wrong: 0,
+      answered: false,
+      results: []
+    };
+
+    const el = {
+      start: document.getElementById("start-screen"),
+      quiz: document.getElementById("quiz-screen"),
+      results: document.getElementById("results-screen"),
+      savedStats: document.getElementById("saved-stats"),
+      progressBar: document.getElementById("progress-bar"),
+      quizTitle: document.getElementById("quiz-title"),
+      quizSubtitle: document.getElementById("quiz-subtitle"),
+      correctPill: document.getElementById("correct-pill"),
+      wrongPill: document.getElementById("wrong-pill"),
+      modePill: document.getElementById("mode-pill"),
+      domainBadge: document.getElementById("domain-badge"),
+      questionBadge: document.getElementById("question-badge"),
+      questionText: document.getElementById("question-text"),
+      options: document.getElementById("options"),
+      explanation: document.getElementById("explanation"),
+      nextBtn: document.getElementById("next-btn"),
+      scoreText: document.getElementById("score-text"),
+      resultSummary: document.getElementById("result-summary"),
+      resultCorrect: document.getElementById("result-correct"),
+      resultWrong: document.getElementById("result-wrong"),
+      resultTotal: document.getElementById("result-total"),
+      domainBreakdown: document.getElementById("domain-breakdown"),
+      reviewLinks: document.getElementById("review-links")
+    };
+
+    const poolNote = document.getElementById("pool-note");
+    const startButton = document.getElementById("start-btn");
+
+    function loadProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && typeof raw === "object") {
+          return {
+            bestScore: typeof raw.bestScore === "number" ? raw.bestScore : null,
+            lastScore: typeof raw.lastScore === "number" ? raw.lastScore : null,
+            missedIds: Array.isArray(raw.missedIds) ? raw.missedIds : [],
+            weakDomains: Array.isArray(raw.weakDomains) ? raw.weakDomains : []
+          };
+        }
+      } catch {
+        showToast("Saved progress was corrupted and has been reset.");
+      }
+      return { bestScore: null, lastScore: null, missedIds: [], weakDomains: [] };
+    }
+
+    function saveProgress(progress) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch {
+        showToast("Progress couldn't be saved. Check your browser storage settings.");
+      }
+    }
+
+    function showScreen(name) {
+      [el.start, el.quiz, el.results].forEach((node) => node.classList.remove("active"));
+      el[name].classList.add("active");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function updateSavedStats() {
+      const progress = loadProgress();
+      el.savedStats.textContent = "";
+      if (progress.bestScore !== null) {
+        const span = document.createElement("span");
+        span.className = "stat-pill";
+        span.textContent = `Best: ${progress.bestScore}%`;
+        el.savedStats.appendChild(span);
+      }
+      if (progress.lastScore !== null) {
+        const span = document.createElement("span");
+        span.className = "stat-pill";
+        span.textContent = `Last: ${progress.lastScore}%`;
+        el.savedStats.appendChild(span);
+      }
+      if (progress.weakDomains.length) {
+        const span = document.createElement("span");
+        span.className = "stat-pill";
+        span.textContent = `Weak: ${progress.weakDomains.join(", ")}`;
+        el.savedStats.appendChild(span);
+      }
+      if (progress.bestScore === null && progress.lastScore === null) {
+        const span = document.createElement("span");
+        span.className = "stat-pill";
+        span.textContent = "No saved progress yet";
+        el.savedStats.appendChild(span);
+      }
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getPool() {
+      const progress = loadProgress();
+      let pool = QUESTIONS.map((question, index) => ({ ...question, id: index }));
+
+      if (state.setType === "missed") {
+        pool = pool.filter((question) => progress.missedIds.includes(question.id));
+      }
+
+      if (state.setType === "weak") {
+        pool = pool.filter((question) => progress.weakDomains.includes(question.domain));
+      }
+
+      if (state.domain !== "all") {
+        pool = pool.filter((question) => question.domain === state.domain);
+      }
+
+      return pool;
+    }
+
+    function buildSession() {
+      let pool = getPool();
+      if (!pool.length) {
+        showToast("No questions match that choice yet. Try All Core 1 or reset filters.");
+        return false;
+      }
+
+      pool = shuffle(pool);
+      state.questions = state.count === 0 ? pool : pool.slice(0, state.count);
+      state.currentIndex = 0;
+      state.correct = 0;
+      state.wrong = 0;
+      state.answered = false;
+      state.results = [];
+      return true;
+    }
+
+    function updatePoolPreview() {
+      const pool = getPool();
+      const requestedCount = Number(document.getElementById("question-count").value) || 0;
+      const actualCount = requestedCount === 0 ? pool.length : Math.min(requestedCount, pool.length);
+
+      startButton.textContent = pool.length ? `Start Core 1 Session (${actualCount} questions)` : "No questions available";
+      startButton.disabled = !pool.length;
+
+      if (!pool.length) {
+        poolNote.textContent = "No questions match this set right now. Switch to All Core 1 or another domain.";
+        return;
+      }
+
+      const setLabel = state.setType === "all"
+        ? "current Core 1 pool"
+        : state.setType === "missed"
+          ? "missed-question pool"
+          : "weak-domain pool";
+
+      poolNote.textContent = `This setup can pull ${pool.length} questions from the ${setLabel}. Your session will start with ${actualCount} question${actualCount === 1 ? "" : "s"}.`;
+    }
+
+    function renderQuestion() {
+      const question = state.questions[state.currentIndex];
+      if (!question) {
+        showToast("Error: question not found. Returning to menu.");
+        showScreen("start");
+        return;
+      }
+      const total = state.questions.length;
+      const percent = (state.currentIndex / total) * 100;
+
+      el.progressBar.style.width = `${percent}%`;
+      el.quizTitle.textContent = state.setType === "all" ? "Core 1 Session" : `${state.setType === "missed" ? "Missed Questions" : "Weak Domains"} Session`;
+      el.quizSubtitle.textContent = `Question ${state.currentIndex + 1} of ${total}`;
+      el.correctPill.textContent = `Correct: ${state.correct}`;
+      el.wrongPill.textContent = `Wrong: ${state.wrong}`;
+      el.modePill.textContent = `Mode: ${state.mode === "study" ? "Study" : "Exam"}`;
+      el.domainBadge.textContent = question.domain;
+      el.questionBadge.textContent = `Q${state.currentIndex + 1}`;
+      el.questionText.textContent = question.question;
+      el.options.innerHTML = "";
+      el.explanation.classList.remove("visible");
+      el.explanation.textContent = "";
+      el.nextBtn.classList.add("hidden");
+      state.answered = false;
+
+      const letters = ["A", "B", "C", "D"];
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "option-btn";
+        button.innerHTML = `<span class="option-key">${letters[index]}</span><span>${option}</span>`;
+        button.addEventListener("click", () => answerQuestion(index));
+        el.options.appendChild(button);
+      });
+    }
+
+    function answerQuestion(choice) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const question = state.questions[state.currentIndex];
+      const buttons = [...document.querySelectorAll(".option-btn")];
+      const isCorrect = choice === question.answer;
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.answer) button.classList.add("correct");
+        if (index === choice && index !== question.answer) button.classList.add("wrong");
+      });
+
+      if (isCorrect) state.correct += 1;
+      else state.wrong += 1;
+
+      state.results.push({
+        id: question.id,
+        domain: question.domain,
+        correct: isCorrect
+      });
+
+      el.correctPill.textContent = `Correct: ${state.correct}`;
+      el.wrongPill.textContent = `Wrong: ${state.wrong}`;
+
+      if (state.mode === "study") {
+        el.explanation.textContent = question.explanation;
+        el.explanation.classList.add("visible");
+      }
+
+      el.nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      state.currentIndex += 1;
+      if (state.currentIndex >= state.questions.length) {
+        showResults();
+        return;
+      }
+      renderQuestion();
+    }
+
+    function getDomainStats() {
+      const stats = {};
+      state.results.forEach((result) => {
+        if (!stats[result.domain]) stats[result.domain] = { total: 0, correct: 0 };
+        stats[result.domain].total += 1;
+        if (result.correct) stats[result.domain].correct += 1;
+      });
+      return stats;
+    }
+
+    function getWeakDomains(domainStats) {
+      return Object.entries(domainStats)
+        .filter(([, value]) => value.correct / value.total < 0.7)
+        .map(([domain]) => domain);
+    }
+
+    function updateProgressAfterSession(score, domainStats) {
+      const progress = loadProgress();
+      const missedIds = state.results.filter((result) => !result.correct).map((result) => result.id);
+      const weakDomains = getWeakDomains(domainStats);
+
+      progress.bestScore = progress.bestScore === null ? score : Math.max(progress.bestScore, score);
+      progress.lastScore = score;
+      progress.missedIds = missedIds;
+      progress.weakDomains = weakDomains;
+      saveProgress(progress);
+      updateSavedStats();
+    }
+
+    function fillReviewLinks(domains) {
+      el.reviewLinks.innerHTML = "";
+      const uniqueLinks = [];
+      const seen = new Set();
+
+      domains.forEach((domain) => {
+        (REVIEW_MAP[domain] || []).forEach((item) => {
+          if (seen.has(item.label)) return;
+          seen.add(item.label);
+          uniqueLinks.push(item);
+        });
+      });
+
+      if (!uniqueLinks.length) {
+        const fallback = document.createElement("a");
+        fallback.href = "../Comptia%20A%2B%20Study%20hub.md";
+
+        fallback.textContent = "Open Study Hub";
+        el.reviewLinks.appendChild(fallback);
+        return;
+      }
+
+      uniqueLinks.forEach((item) => {
+        const link = document.createElement("a");
+        link.href = item.href;
+        link.textContent = item.label;
+        el.reviewLinks.appendChild(link);
+      });
+    }
+
+    function showResults() {
+      const total = state.questions.length;
+      const score = Math.round((state.correct / total) * 100);
+      const domainStats = getDomainStats();
+      const weakDomains = getWeakDomains(domainStats);
+
+      updateProgressAfterSession(score, domainStats);
+
+      el.scoreText.textContent = `${score}%`;
+      el.scoreText.style.color = score >= 85 ? "var(--good)" : score >= 70 ? "var(--warn)" : "var(--bad)";
+      el.resultSummary.textContent = score >= 85
+        ? "Strong Core 1 performance. Keep drilling weak points so recall stays fast under pressure."
+        : score >= 70
+          ? "Good base. Review the weak domains below, then retry missed questions."
+          : "Needs more review. Go back to the linked notes, then use Study Mode before another Exam Mode run.";
+
+      el.resultCorrect.textContent = `Correct: ${state.correct}`;
+      el.resultWrong.textContent = `Wrong: ${state.wrong}`;
+      el.resultTotal.textContent = `Total: ${total}`;
+
+      el.domainBreakdown.innerHTML = "";
+      Object.entries(domainStats).forEach(([domain, value]) => {
+        const percent = Math.round((value.correct / value.total) * 100);
+        const div = document.createElement("div");
+        div.className = "domain-box";
+        div.innerHTML = `<strong>${domain}</strong><span class="muted">${value.correct}/${value.total} correct (${percent}%)</span>`;
+        el.domainBreakdown.appendChild(div);
+      });
+
+      fillReviewLinks(weakDomains.length ? weakDomains : Object.keys(domainStats).slice(0, 2));
+      showScreen("results");
+    }
+
+    function startSession() {
+      state.count = Number(document.getElementById("question-count").value);
+      if (!buildSession()) return;
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    document.getElementById("start-btn").addEventListener("click", startSession);
+    document.getElementById("next-btn").addEventListener("click", nextQuestion);
+    document.getElementById("quit-btn").addEventListener("click", () => showScreen("start"));
+    document.getElementById("menu-btn").addEventListener("click", () => showScreen("start"));
+    document.getElementById("retry-all-btn").addEventListener("click", () => {
+      state.setType = "all";
+      syncActiveButtons();
+      startSession();
+    });
+    document.getElementById("retry-missed-btn").addEventListener("click", () => {
+      state.setType = "missed";
+      syncActiveButtons();
+      startSession();
+    });
+    document.getElementById("retry-weak-btn").addEventListener("click", () => {
+      state.setType = "weak";
+      syncActiveButtons();
+      startSession();
+    });
+
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+      updateSavedStats();
+      showToast("Saved progress cleared.");
+    });
+
+    function syncActiveButtons() {
+      document.querySelectorAll("#mode-buttons button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.mode === state.mode);
+      });
+      document.querySelectorAll("#set-buttons .chip").forEach((button) => {
+        button.classList.toggle("active", button.dataset.set === state.setType);
+      });
+      document.querySelectorAll("#domain-buttons .chip").forEach((button) => {
+        button.classList.toggle("active", button.dataset.domain === state.domain);
+      });
+    }
+
+    document.querySelectorAll("#mode-buttons button").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.mode = button.dataset.mode;
+        syncActiveButtons();
+        updatePoolPreview();
+      });
+    });
+
+    document.querySelectorAll("#set-buttons .chip").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.setType = button.dataset.set;
+        syncActiveButtons();
+        updatePoolPreview();
+      });
+    });
+
+    document.querySelectorAll("#domain-buttons .chip").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.domain = button.dataset.domain;
+        syncActiveButtons();
+        updatePoolPreview();
+      });
+    });
+
+    document.getElementById("question-count").addEventListener("change", updatePoolPreview);
+
+    document.addEventListener("keydown", (event) => {
+      if (!el.quiz.classList.contains("active")) return;
+      if (event.target.tagName === "INPUT" || event.target.tagName === "SELECT" || event.target.tagName === "TEXTAREA") return;
+
+      const key = event.key.toUpperCase();
+      const keyMap = { A: 0, B: 1, C: 2, D: 3 };
+      if (key in keyMap && !state.answered) {
+        event.preventDefault();
+        answerQuestion(keyMap[key]);
+      }
+
+      if ((event.key === "Enter" || event.key === " ") && state.answered) {
+        event.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    updateSavedStats();
+    syncActiveButtons();
+    updatePoolPreview();
+  </script>
+</body>
+</html>
